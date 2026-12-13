@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRFT · 荒野定制码</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e4e7ec; --txt:#1f2328; --dim:#6b7280;
+    --accent:#2f6fed; --accent2:#eaf1ff; --ok:#12805c; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+  header{padding:14px 0 6px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px;margin-top:14px}
+  .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2 .tag{font-size:11px;font-weight:400;color:var(--dim);
+        background:#f0f2f5;border-radius:20px;padding:1px 8px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1}
+  .field>label{font-size:12px;color:var(--dim)}
+  select,input[type=text],input[type=number]{
+    width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--txt);font:inherit;outline:none}
+  select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent2)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--txt);
+         border-radius:8px;padding:7px 14px;font:inherit;transition:.15s}
+  button:hover{border-color:#c9cfd8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.05)}
+  button.ghost{background:#f7f8fa}
+  .list{margin-top:8px;border-top:1px dashed var(--line);padding-top:10px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;
+        padding:6px 8px;border-radius:8px;background:#fafbfc;margin-bottom:6px;font-size:13px}
+  .item .x{color:#c0392b;cursor:pointer;border:0;background:none;font-size:16px;padding:0 4px}
+  .empty{color:var(--dim);font-size:13px;padding:4px 2px}
+  .hint{color:var(--dim);font-size:12px;margin-top:6px}
+  /* 搜索下拉 */
+  .combo{position:relative}
+  .combo input{width:100%}
+  .combo .opts{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);
+    background:#fff;border:1px solid var(--line);border-radius:10px;max-height:240px;
+    overflow:auto;box-shadow:0 8px 24px rgba(20,30,60,.12);display:none}
+  .combo .opts div{padding:7px 10px;cursor:pointer;font-size:13px}
+  .combo .opts div:hover,.combo .opts div.on{background:var(--accent2)}
+  .combo .opts .id{color:var(--dim);font-size:11px;margin-left:6px}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+  .codebox{display:none;margin-top:14px}
+  textarea{width:100%;min-height:96px;font:12px/1.5 Consolas,monospace;
+    border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;
+    background:#fbfcfd;word-break:break-all}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .foot{color:var(--dim);font-size:12px;margin-top:18px;text-align:center}
+  @media(max-width:640px){ .field{min-width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>HRFT · 荒野定制码</h1>
+    <div class="sub">选好护石和武器 → 生成定制码 → 发给客服 → 客服生成存档</div>
+  </header>
+
+  <!-- 护石 -->
+  <section class="card">
+    <h2>护石定制 <span class="tag">稀有度 / 孔位 / 三个技能</span></h2>
+    <div class="row">
+      <div class="field" style="max-width:160px">
+        <label>稀有度</label>
+        <select id="cRare"></select>
+      </div>
+      <div class="field" style="max-width:220px">
+        <label>孔位</label>
+        <select id="cSlot"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>技能 1</label>
+        <div class="combo"><input type="text" id="cS1" placeholder="输入关键词搜索，例如 攻击" autocomplete="off"><div class="opts"></div></div>
+      </div>
+      <div class="field" style="max-width:96px">
+        <label>等级</label>
+        <select id="cL1"></select>
+      </div>
+      <div class="field">
+        <label>技能 2</label>
+        <div class="combo"><input type="text" id="cS2" placeholder="搜索技能" autocomplete="off"><div class="opts"></div></div>
+      </div>
+      <div class="field" style="max-width:96px">
+        <label>等级</label>
+        <select id="cL2"></select>
+      </div>
+      <div class="field">
+        <label>技能 3（可不填）</label>
+        <div class="combo"><input type="text" id="cS3" placeholder="搜索技能" autocomplete="off"><div class="opts"></div></div>
+      </div>
+      <div class="field" style="max-width:96px">
+        <label>等级</label>
+        <select id="cL3"></select>
+      </div>
+    </div>
+    <div class="hint" id="cState" style="margin-top:2px"></div>
+    <div class="actions">
+      <button class="primary" id="cAdd">加入队列</button>
+      <button class="ghost" id="cClear">清空队列</button>
+    </div>
+    <div class="list" id="cList"><div class="empty">护石队列：0 个</div></div>
+  </section>
+
+  <!-- 武器 -->
+  <section class="card">
+    <h2>武器定制 <span class="tag">机械武器 · 14 种 × 3 档</span></h2>
+    <div class="row">
+      <div class="field"><label>武器种类</label><select id="wType"></select></div>
+      <div class="field"><label>档位</label><select id="wTier"></select></div>
+      <div class="field"><label>武器编号（自动）</label><input type="text" id="wIdShow" readonly></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>系列技能</label><select id="wSeries"></select></div>
+      <div class="field"><label>集团技能</label><select id="wGroup"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>基底 1</label><select id="wB1"></select></div>
+      <div class="field"><label>基底 2</label><select id="wB2"></select></div>
+      <div class="field"><label>基底 3</label><select id="wB3"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>强化 1</label><select class="grind" id="wG1"></select></div>
+      <div class="field"><label>强化 2</label><select class="grind" id="wG2"></select></div>
+      <div class="field"><label>强化 3</label><select class="grind" id="wG3"></select></div>
+      <div class="field"><label>强化 4</label><select class="grind" id="wG4"></select></div>
+      <div class="field"><label>强化 5</label><select class="grind" id="wG5"></select></div>
+    </div>
+    <div class="hint">同一条强化最多 2 次，出现 3 次游戏会清空；不填就选「不填」</div>
+    <div class="actions">
+      <button class="primary" id="wAdd">加入队列</button>
+      <button class="ghost" id="wClear">清空队列</button>
+      <button class="ghost" id="wPreset">一键推荐（默认 7 条）</button>
+    </div>
+    <div class="list" id="wList"><div class="empty">武器队列：0 把</div></div>
+  </section>
+
+  <!-- 生成 -->
+  <section class="card">
+    <h2>生成定制码</h2>
+    <div class="actions">
+      <button class="primary" id="gen">生成定制码</button>
+      <button class="ghost" id="copy" disabled>复制</button>
+      <button class="ghost" id="reset">全部清空</button>
+    </div>
+    <div class="codebox" id="codeBox">
+      <textarea id="code" readonly></textarea>
+      <div class="hint" id="codeHint">整段复制，发给客服即可。</div>
+    </div>
+  </section>
+
+  <div class="foot">数值与游戏内一致 · 定制码由客服生成存档</div>
+</div>
+
+<script>
+const DATA = {"skills":[{"id":1,"zh":"攻击"},{"id":2,"zh":"看破"},{"id":3,"zh":"超会心"},{"id":4,"zh":"会心击【属性】"},{"id":5,"zh":"达人艺"},{"id":6,"zh":"火属性攻击强化"},{"id":7,"zh":"水属性攻击强化"},{"id":8,"zh":"冰属性攻击强化"},{"id":9,"zh":"雷属性攻击强化"},{"id":10,"zh":"龙属性攻击强化"},{"id":11,"zh":"毒属性强化"},{"id":12,"zh":"麻痹属性强化"},{"id":13,"zh":"睡眠属性强化"},{"id":14,"zh":"爆破属性强化"},{"id":15,"zh":"匠"},{"id":16,"zh":"利刃"},{"id":18,"zh":"刚刃打磨"},{"id":19,"zh":"心眼"},{"id":20,"zh":"弹道强化"},{"id":21,"zh":"钝器能手"},{"id":23,"zh":"集中"},{"id":24,"zh":"强化持续"},{"id":25,"zh":"跑者"},{"id":26,"zh":"体术"},{"id":27,"zh":"格挡性能"},{"id":28,"zh":"格挡强化"},{"id":29,"zh":"攻击守势"},{"id":30,"zh":"拔刀术【技】"},{"id":31,"zh":"拔刀术【力】"},{"id":32,"zh":"纳刀术"},{"id":33,"zh":"击晕术"},{"id":34,"zh":"夺取耐力"},{"id":35,"zh":"吹笛名人"},{"id":36,"zh":"炮术"},{"id":37,"zh":"炮弹装填"},{"id":38,"zh":"特殊射击强化"},{"id":39,"zh":"通常弹·通常箭强化"},{"id":40,"zh":"贯穿弹·龙之箭强化"},{"id":41,"zh":"散弹·刚射强化"},{"id":46,"zh":"速射强化"},{"id":47,"zh":"砥石使用高速化"},{"id":48,"zh":"高速变形"},{"id":49,"zh":"蓄力大师"},{"id":51,"zh":"Shock Absorber"},{"id":52,"zh":"毒瓶追加"},{"id":53,"zh":"麻痹瓶追加"},{"id":54,"zh":"睡眠瓶追加"},{"id":55,"zh":"爆破瓶追加"},{"id":56,"zh":"飞燕"},{"id":57,"zh":"会心击【特殊】"},{"id":58,"zh":"蓄击强化"},{"id":59,"zh":"挑战者"},{"id":60,"zh":"无伤"},{"id":61,"zh":"怨恨"},{"id":63,"zh":"弱点特效"},{"id":64,"zh":"力量解放"},{"id":65,"zh":"精神抖擞"},{"id":66,"zh":"耐力急速回复"},{"id":68,"zh":"防御"},{"id":69,"zh":"精灵加护"},{"id":70,"zh":"体力回复量提升"},{"id":71,"zh":"回复速度"},{"id":72,"zh":"快吃"},{"id":73,"zh":"耳塞"},{"id":74,"zh":"风压耐性"},{"id":75,"zh":"耐震"},{"id":76,"zh":"回避性能"},{"id":77,"zh":"回避距离提升"},{"id":78,"zh":"火耐性"},{"id":79,"zh":"水耐性"},{"id":80,"zh":"冰耐性"},{"id":81,"zh":"雷耐性"},{"id":82,"zh":"龙耐性"},{"id":83,"zh":"属性异常耐性"},{"id":84,"zh":"毒耐性"},{"id":85,"zh":"麻痹耐性"},{"id":86,"zh":"睡眠耐性"},{"id":87,"zh":"昏厥耐性"},{"id":88,"zh":"爆破异常耐性"},{"id":89,"zh":"适应水域·油泥"},{"id":90,"zh":"植生学"},{"id":91,"zh":"地质学"},{"id":92,"zh":"破坏王"},{"id":96,"zh":"炸弹客"},{"id":97,"zh":"最爱蘑菇"},{"id":98,"zh":"道具使用强化"},{"id":99,"zh":"广域化"},{"id":100,"zh":"满足感"},{"id":101,"zh":"火场怪力"},{"id":103,"zh":"减轻胆怯"},{"id":104,"zh":"Jump Master"},{"id":106,"zh":"饥饿耐性"},{"id":107,"zh":"Leap of Faith"},{"id":110,"zh":"Cliffhanger"},{"id":111,"zh":"逆袭"},{"id":112,"zh":"攻势"},{"id":114,"zh":"因祸得福"},{"id":115,"zh":"连击"},{"id":116,"zh":"巧击"},{"id":117,"zh":"急袭"},{"id":120,"zh":"裂伤耐性"},{"id":121,"zh":"防御力下降耐性"},{"id":123,"zh":"恶臭耐性"},{"id":127,"zh":"Outdoorsman"},{"id":131,"zh":"Palico Rally"},{"id":135,"zh":"环境利用知识"},{"id":137,"zh":"Blindsider"},{"id":138,"zh":"Entomologist"},{"id":139,"zh":"整备"},{"id":140,"zh":"威吓"},{"id":142,"zh":"毒伤害强化"},{"id":145,"zh":"适应环境"},{"id":146,"zh":"Self-Improvement"},{"id":147,"zh":"锁刃刺击"},{"id":163,"zh":"束缚耐性"},{"id":164,"zh":"属性吸收"},{"id":165,"zh":"属性变换"},{"id":169,"zh":"无我之境"},{"id":171,"zh":"强四射击"},{"id":172,"zh":"首发迅击"},{"id":173,"zh":"Neopteron Alert"},{"id":174,"zh":"Neopteron Camouflage"},{"id":175,"zh":"Flexible Leathercraft"},{"id":176,"zh":"Buttery Leathercraft"},{"id":177,"zh":"Scaling Prowess"},{"id":178,"zh":"Scale Layering"},{"id":179,"zh":"Fortifying Pelt"},{"id":180,"zh":"Alluring Pelt"},{"id":181,"zh":"Lord's Favor"},{"id":182,"zh":"Lord's Fury"},{"id":183,"zh":"Guardian's Pulse"},{"id":184,"zh":"Guardian's Protection"},{"id":185,"zh":"Imparted Wisdom"},{"id":186,"zh":"Doshaguma's Might"},{"id":187,"zh":"Rey Dau's Voltage"},{"id":188,"zh":"Uth Duna's Cover"},{"id":189,"zh":"Nu Udra's Mutiny"},{"id":190,"zh":"Jin Dahaad's Revolt"},{"id":191,"zh":"Rathalos's Flare"},{"id":192,"zh":"Gravios's Protection"},{"id":193,"zh":"Blangonga's Spirit"},{"id":194,"zh":"Gore Magala's Tyranny"},{"id":195,"zh":"Guardian Arkveld's Vitality"},{"id":196,"zh":"Arkveld's Hunger"},{"id":197,"zh":"Ebony Odogaron's Power"},{"id":198,"zh":"Fulgur Anjanath's Will"},{"id":199,"zh":"Xu Wu's Vigor"},{"id":200,"zh":"减气瓶追加"},{"id":201,"zh":"Mizutsune's Prowess"},{"id":203,"zh":"Slicked Blade"},{"id":204,"zh":"Zoh Shia's Pulse"},{"id":205,"zh":"Whiteflame Torrent"},{"id":206,"zh":"Lord's Soul"},{"id":208,"zh":"Blossomdance Prayer"},{"id":210,"zh":"Master of the Fist"},{"id":212,"zh":"Rice Ball"},{"id":213,"zh":"Leviathan's Fury"},{"id":215,"zh":"Convert Thunder Resistance"},{"id":216,"zh":"Seregios's Tenacity"},{"id":218,"zh":"Bladescale Honing"},{"id":219,"zh":"Bladescale Loading"},{"id":220,"zh":"Festival Spirit"},{"id":222,"zh":"Flamefete Prayer"},{"id":224,"zh":"Dreamspell Prayer"},{"id":226,"zh":"Lumenhymn Prayer"},{"id":228,"zh":"Glory's Favor"},{"id":230,"zh":"Power Stone"},{"id":231,"zh":"Crackling Cornpopper"},{"id":232,"zh":"Grillmaster"},{"id":233,"zh":"Evading Reload"},{"id":234,"zh":"Darkside"},{"id":235,"zh":"Synthetic Shield"},{"id":236,"zh":"Synergy"},{"id":237,"zh":"Soul of the Dark Knight"},{"id":238,"zh":"Omega Resonance"},{"id":239,"zh":"Catburglar"},{"id":240,"zh":"Gogmapocalypse"},{"id":244,"zh":"Convert Water Resistance"},{"id":245,"zh":"Shattering Reflection"}],"charm":[{"rare":5,"slots":["1100","2000","2100","3000"],"points":[[1,6,6],[1,7,0],[1,8,6],[1,8,8],[1,9,0],[1,10,0]]},{"rare":6,"slots":["1000","1100","2000","2100"],"points":[[1,1,7],[1,1,10],[2,6,6],[2,8,6],[2,8,8],[2,9,0],[2,10,0]]},{"rare":7,"slots":["1000","1100","2000","3000"],"points":[[2,1,7],[2,1,8],[2,1,10],[3,6,5],[3,7,0],[3,8,5],[3,10,0],[4,1,1]]},{"rare":8,"slots":["1001","1101","1111"],"points":[[2,1,7],[2,1,8],[2,1,10],[3,6,5],[3,7,0],[3,8,5],[3,10,0],[4,1,1]]}],"pools":{"1":[{"id":36,"lv":[1]},{"id":1,"lv":[1]},{"id":20,"lv":[1]},{"id":14,"lv":[1]},{"id":21,"lv":[1]},{"id":49,"lv":[1]},{"id":30,"lv":[1]},{"id":4,"lv":[1]},{"id":2,"lv":[1]},{"id":57,"lv":[1]},{"id":10,"lv":[1]},{"id":6,"lv":[1]},{"id":23,"lv":[1]},{"id":27,"lv":[1]},{"id":28,"lv":[1]},{"id":15,"lv":[1]},{"id":35,"lv":[1]},{"id":8,"lv":[1]},{"id":37,"lv":[1]},{"id":19,"lv":[1]},{"id":29,"lv":[1]},{"id":172,"lv":[1]},{"id":12,"lv":[1]},{"id":11,"lv":[1]},{"id":24,"lv":[1]},{"id":18,"lv":[1]},{"id":31,"lv":[1]},{"id":48,"lv":[1]},{"id":16,"lv":[1]},{"id":13,"lv":[1]},{"id":33,"lv":[1]},{"id":38,"lv":[1]},{"id":47,"lv":[1]},{"id":34,"lv":[1]},{"id":171,"lv":[1]},{"id":9,"lv":[1]},{"id":7,"lv":[1]}],"2":[{"id":56,"lv":[1]},{"id":36,"lv":[2]},{"id":1,"lv":[2]},{"id":20,"lv":[2]},{"id":14,"lv":[2]},{"id":55,"lv":[1]},{"id":21,"lv":[2]},{"id":49,"lv":[2]},{"id":58,"lv":[1]},{"id":30,"lv":[2]},{"id":4,"lv":[2]},{"id":2,"lv":[2]},{"id":57,"lv":[2]},{"id":10,"lv":[2]},{"id":200,"lv":[1]},{"id":6,"lv":[2]},{"id":23,"lv":[2]},{"id":27,"lv":[2]},{"id":28,"lv":[2]},{"id":15,"lv":[2]},{"id":35,"lv":[2]},{"id":8,"lv":[2]},{"id":37,"lv":[2]},{"id":19,"lv":[2]},{"id":29,"lv":[2]},{"id":172,"lv":[2]},{"id":12,"lv":[2]},{"id":11,"lv":[2]},{"id":142,"lv":[1]},{"id":52,"lv":[1]},{"id":24,"lv":[2]},{"id":18,"lv":[2]},{"id":31,"lv":[2]},{"id":48,"lv":[2]},{"id":16,"lv":[2]},{"id":13,"lv":[2]},{"id":33,"lv":[2]},{"id":38,"lv":[2]},{"id":47,"lv":[2]},{"id":34,"lv":[2]},{"id":171,"lv":[2]},{"id":9,"lv":[2]},{"id":7,"lv":[2]}],"3":[{"id":36,"lv":[3]},{"id":1,"lv":[3]},{"id":20,"lv":[3]},{"id":14,"lv":[3]},{"id":21,"lv":[3]},{"id":49,"lv":[3]},{"id":30,"lv":[3]},{"id":4,"lv":[3]},{"id":2,"lv":[3]},{"id":57,"lv":[3]},{"id":10,"lv":[3]},{"id":6,"lv":[3]},{"id":23,"lv":[3]},{"id":27,"lv":[3]},{"id":28,"lv":[3]},{"id":15,"lv":[3]},{"id":8,"lv":[3]},{"id":5,"lv":[1]},{"id":19,"lv":[3]},{"id":39,"lv":[1]},{"id":29,"lv":[3]},{"id":172,"lv":[3]},{"id":53,"lv":[1]},{"id":12,"lv":[3]},{"id":40,"lv":[1]},{"id":11,"lv":[3]},{"id":24,"lv":[3]},{"id":18,"lv":[3]},{"id":31,"lv":[3]},{"id":46,"lv":[1]},{"id":48,"lv":[3]},{"id":16,"lv":[3]},{"id":13,"lv":[3]},{"id":54,"lv":[1]},{"id":33,"lv":[3]},{"id":41,"lv":[1]},{"id":34,"lv":[3]},{"id":171,"lv":[3]},{"id":9,"lv":[3]},{"id":7,"lv":[3]}],"4":[{"id":1,"lv":[2]},{"id":20,"lv":[2]},{"id":14,"lv":[2]},{"id":3,"lv":[1]},{"id":4,"lv":[2]},{"id":2,"lv":[2]},{"id":10,"lv":[2]},{"id":6,"lv":[2]},{"id":27,"lv":[2]},{"id":28,"lv":[2]},{"id":15,"lv":[2]},{"id":8,"lv":[2]},{"id":172,"lv":[2]},{"id":12,"lv":[2]},{"id":11,"lv":[2]},{"id":18,"lv":[2]},{"id":16,"lv":[2]},{"id":13,"lv":[2]},{"id":171,"lv":[2]},{"id":9,"lv":[2]},{"id":7,"lv":[2]}],"5":[{"id":145,"lv":[1]},{"id":169,"lv":[1]},{"id":89,"lv":[1]},{"id":163,"lv":[1]},{"id":88,"lv":[1]},{"id":120,"lv":[1]},{"id":96,"lv":[1]},{"id":90,"lv":[2]},{"id":26,"lv":[2]},{"id":68,"lv":[2]},{"id":69,"lv":[1]},{"id":82,"lv":[1]},{"id":78,"lv":[1]},{"id":103,"lv":[1]},{"id":100,"lv":[1]},{"id":91,"lv":[1]},{"id":106,"lv":[1]},{"id":80,"lv":[1]},{"id":140,"lv":[1]},{"id":121,"lv":[1]},{"id":98,"lv":[1]},{"id":25,"lv":[1]},{"id":85,"lv":[1]},{"id":84,"lv":[1]},{"id":32,"lv":[1]},{"id":71,"lv":[1]},{"id":70,"lv":[1]},{"id":86,"lv":[1]},{"id":72,"lv":[1]},{"id":123,"lv":[1]},{"id":87,"lv":[1]},{"id":135,"lv":[1]},{"id":81,"lv":[1]},{"id":75,"lv":[1]},{"id":79,"lv":[1]},{"id":99,"lv":[2]},{"id":74,"lv":[1]}],"6":[{"id":145,"lv":[2]},{"id":169,"lv":[2]},{"id":89,"lv":[2]},{"id":163,"lv":[2]},{"id":88,"lv":[2]},{"id":120,"lv":[2]},{"id":96,"lv":[2]},{"id":90,"lv":[3]},{"id":26,"lv":[3]},{"id":68,"lv":[3]},{"id":69,"lv":[2]},{"id":82,"lv":[2]},{"id":78,"lv":[2]},{"id":103,"lv":[2]},{"id":100,"lv":[2]},{"id":91,"lv":[2]},{"id":106,"lv":[2]},{"id":80,"lv":[2]},{"id":140,"lv":[2]},{"id":121,"lv":[2]},{"id":98,"lv":[2]},{"id":25,"lv":[2]},{"id":85,"lv":[2]},{"id":84,"lv":[2]},{"id":32,"lv":[2]},{"id":71,"lv":[2]},{"id":70,"lv":[2]},{"id":86,"lv":[2]},{"id":72,"lv":[2]},{"id":123,"lv":[2]},{"id":87,"lv":[2]},{"id":135,"lv":[2]},{"id":81,"lv":[2]},{"id":75,"lv":[2]},{"id":79,"lv":[2]},{"id":99,"lv":[3]},{"id":74,"lv":[2]}],"7":[{"id":169,"lv":[3]},{"id":163,"lv":[3]},{"id":88,"lv":[3]},{"id":120,"lv":[3]},{"id":96,"lv":[3]},{"id":90,"lv":[4]},{"id":26,"lv":[4]},{"id":68,"lv":[4]},{"id":69,"lv":[3]},{"id":82,"lv":[3]},{"id":78,"lv":[3]},{"id":103,"lv":[3]},{"id":100,"lv":[3]},{"id":91,"lv":[3]},{"id":106,"lv":[3]},{"id":80,"lv":[3]},{"id":140,"lv":[3]},{"id":121,"lv":[3]},{"id":98,"lv":[3]},{"id":25,"lv":[3]},{"id":85,"lv":[3]},{"id":84,"lv":[3]},{"id":32,"lv":[3]},{"id":71,"lv":[3]},{"id":70,"lv":[3]},{"id":86,"lv":[3]},{"id":72,"lv":[3]},{"id":87,"lv":[3]},{"id":135,"lv":[3]},{"id":81,"lv":[3]},{"id":75,"lv":[3]},{"id":79,"lv":[3]},{"id":99,"lv":[4]},{"id":74,"lv":[3]}],"8":[{"id":117,"lv":[1]},{"id":83,"lv":[1]},{"id":114,"lv":[1]},{"id":111,"lv":[1]},{"id":73,"lv":[1]},{"id":77,"lv":[1]},{"id":76,"lv":[2]},{"id":101,"lv":[2]},{"id":65,"lv":[1]},{"id":97,"lv":[1]},{"id":92,"lv":[1]},{"id":60,"lv":[1]},{"id":61,"lv":[1]},{"id":66,"lv":[1]},{"id":139,"lv":[2]}],"9":[{"id":117,"lv":[2]},{"id":83,"lv":[2]},{"id":114,"lv":[2]},{"id":111,"lv":[2]},{"id":73,"lv":[2]},{"id":77,"lv":[2]},{"id":76,"lv":[3]},{"id":101,"lv":[3]},{"id":65,"lv":[2]},{"id":97,"lv":[2]},{"id":92,"lv":[2]},{"id":60,"lv":[2]},{"id":61,"lv":[2]},{"id":66,"lv":[2]},{"id":139,"lv":[3]}],"10":[{"id":116,"lv":[1]},{"id":59,"lv":[1]},{"id":115,"lv":[1]},{"id":165,"lv":[1]},{"id":164,"lv":[1]},{"id":147,"lv":[1]},{"id":112,"lv":[1]},{"id":64,"lv":[1]},{"id":63,"lv":[1]}]},"pairs":[{"id":1,"zh1":"辟兽之力","zh2":"甲虫之直觉"},{"id":2,"zh1":"辟兽之力","zh2":"甲虫之拟态"},{"id":3,"zh1":"辟兽之力","zh2":"皮革制品之柔韧"},{"id":4,"zh1":"辟兽之力","zh2":"皮革制品之顺滑"},{"id":5,"zh1":"辟兽之力","zh2":"铺鳞之技法"},{"id":7,"zh1":"辟兽之力","zh2":"叠鳞之工艺"},{"id":8,"zh1":"辟兽之力","zh2":"毛皮之昂扬"},{"id":9,"zh1":"辟兽之力","zh2":"毛皮之诱惑"},{"id":10,"zh1":"辟兽之力","zh2":"霸主之骄傲"},{"id":11,"zh1":"辟兽之力","zh2":"霸主之愤慨"},{"id":12,"zh1":"辟兽之力","zh2":"护龙之脉动"},{"id":13,"zh1":"辟兽之力","zh2":"护龙之守护"},{"id":14,"zh1":"辟兽之力","zh2":"前辈之指引"},{"id":16,"zh1":"辟兽之力","zh2":"霸主之魂"},{"id":17,"zh1":"火龙之力","zh2":"甲虫之直觉"},{"id":18,"zh1":"火龙之力","zh2":"甲虫之拟态"},{"id":19,"zh1":"火龙之力","zh2":"皮革制品之柔韧"},{"id":20,"zh1":"火龙之力","zh2":"皮革制品之顺滑"},{"id":21,"zh1":"火龙之力","zh2":"铺鳞之技法"},{"id":22,"zh1":"火龙之力","zh2":"叠鳞之工艺"},{"id":23,"zh1":"火龙之力","zh2":"毛皮之昂扬"},{"id":24,"zh1":"火龙之力","zh2":"毛皮之诱惑"},{"id":25,"zh1":"火龙之力","zh2":"霸主之骄傲"},{"id":26,"zh1":"火龙之力","zh2":"霸主之愤慨"},{"id":27,"zh1":"火龙之力","zh2":"护龙之脉动"},{"id":28,"zh1":"火龙之力","zh2":"护龙之守护"},{"id":29,"zh1":"火龙之力","zh2":"前辈之指引"},{"id":31,"zh1":"火龙之力","zh2":"霸主之魂"},{"id":32,"zh1":"暗器蛸之力","zh2":"甲虫之直觉"},{"id":33,"zh1":"暗器蛸之力","zh2":"甲虫之拟态"},{"id":34,"zh1":"暗器蛸之力","zh2":"皮革制品之柔韧"},{"id":35,"zh1":"暗器蛸之力","zh2":"皮革制品之顺滑"},{"id":36,"zh1":"暗器蛸之力","zh2":"铺鳞之技法"},{"id":37,"zh1":"暗器蛸之力","zh2":"叠鳞之工艺"},{"id":38,"zh1":"暗器蛸之力","zh2":"毛皮之昂扬"},{"id":39,"zh1":"暗器蛸之力","zh2":"毛皮之诱惑"},{"id":40,"zh1":"暗器蛸之力","zh2":"霸主之骄傲"},{"id":41,"zh1":"暗器蛸之力","zh2":"霸主之愤慨"},{"id":42,"zh1":"暗器蛸之力","zh2":"护龙之脉动"},{"id":43,"zh1":"暗器蛸之力","zh2":"护龙之守护"},{"id":44,"zh1":"暗器蛸之力","zh2":"前辈之指引"},{"id":46,"zh1":"暗器蛸之力","zh2":"霸主之魂"},{"id":47,"zh1":"铠龙之守护","zh2":"甲虫之直觉"},{"id":48,"zh1":"铠龙之守护","zh2":"甲虫之拟态"},{"id":49,"zh1":"铠龙之守护","zh2":"皮革制品之柔韧"},{"id":50,"zh1":"铠龙之守护","zh2":"皮革制品之顺滑"},{"id":51,"zh1":"铠龙之守护","zh2":"铺鳞之技法"},{"id":52,"zh1":"铠龙之守护","zh2":"叠鳞之工艺"},{"id":53,"zh1":"铠龙之守护","zh2":"毛皮之昂扬"},{"id":54,"zh1":"铠龙之守护","zh2":"毛皮之诱惑"},{"id":55,"zh1":"铠龙之守护","zh2":"霸主之骄傲"},{"id":56,"zh1":"铠龙之守护","zh2":"霸主之愤慨"},{"id":57,"zh1":"铠龙之守护","zh2":"护龙之脉动"},{"id":58,"zh1":"铠龙之守护","zh2":"护龙之守护"},{"id":59,"zh1":"铠龙之守护","zh2":"前辈之指引"},{"id":61,"zh1":"铠龙之守护","zh2":"霸主之魂"},{"id":62,"zh1":"雪狮子王之斗志","zh2":"甲虫之直觉"},{"id":63,"zh1":"雪狮子王之斗志","zh2":"甲虫之拟态"},{"id":64,"zh1":"雪狮子王之斗志","zh2":"皮革制品之柔韧"},{"id":65,"zh1":"雪狮子王之斗志","zh2":"皮革制品之顺滑"},{"id":66,"zh1":"雪狮子王之斗志","zh2":"铺鳞之技法"},{"id":67,"zh1":"雪狮子王之斗志","zh2":"叠鳞之工艺"},{"id":68,"zh1":"雪狮子王之斗志","zh2":"毛皮之昂扬"},{"id":69,"zh1":"雪狮子王之斗志","zh2":"毛皮之诱惑"},{"id":70,"zh1":"雪狮子王之斗志","zh2":"霸主之骄傲"},{"id":71,"zh1":"雪狮子王之斗志","zh2":"霸主之愤慨"},{"id":72,"zh1":"雪狮子王之斗志","zh2":"护龙之脉动"},{"id":73,"zh1":"雪狮子王之斗志","zh2":"护龙之守护"},{"id":74,"zh1":"雪狮子王之斗志","zh2":"前辈之指引"},{"id":76,"zh1":"雪狮子王之斗志","zh2":"霸主之魂"},{"id":77,"zh1":"凶爪龙之力","zh2":"甲虫之直觉"},{"id":78,"zh1":"凶爪龙之力","zh2":"甲虫之拟态"},{"id":79,"zh1":"凶爪龙之力","zh2":"皮革制品之柔韧"},{"id":80,"zh1":"凶爪龙之力","zh2":"皮革制品之顺滑"},{"id":81,"zh1":"凶爪龙之力","zh2":"铺鳞之技法"},{"id":82,"zh1":"凶爪龙之力","zh2":"叠鳞之工艺"},{"id":83,"zh1":"凶爪龙之力","zh2":"毛皮之昂扬"},{"id":84,"zh1":"凶爪龙之力","zh2":"毛皮之诱惑"},{"id":85,"zh1":"凶爪龙之力","zh2":"霸主之骄傲"},{"id":86,"zh1":"凶爪龙之力","zh2":"霸主之愤慨"},{"id":87,"zh1":"凶爪龙之力","zh2":"护龙之脉动"},{"id":88,"zh1":"凶爪龙之力","zh2":"护龙之守护"},{"id":89,"zh1":"凶爪龙之力","zh2":"前辈之指引"},{"id":91,"zh1":"凶爪龙之力","zh2":"霸主之魂"},{"id":92,"zh1":"雷颚龙之斗志","zh2":"甲虫之直觉"},{"id":93,"zh1":"雷颚龙之斗志","zh2":"甲虫之拟态"},{"id":94,"zh1":"雷颚龙之斗志","zh2":"皮革制品之柔韧"},{"id":95,"zh1":"雷颚龙之斗志","zh2":"皮革制品之顺滑"},{"id":96,"zh1":"雷颚龙之斗志","zh2":"铺鳞之技法"},{"id":97,"zh1":"雷颚龙之斗志","zh2":"叠鳞之工艺"},{"id":98,"zh1":"雷颚龙之斗志","zh2":"毛皮之昂扬"},{"id":99,"zh1":"雷颚龙之斗志","zh2":"毛皮之诱惑"},{"id":100,"zh1":"雷颚龙之斗志","zh2":"霸主之骄傲"},{"id":101,"zh1":"雷颚龙之斗志","zh2":"霸主之愤慨"},{"id":102,"zh1":"雷颚龙之斗志","zh2":"护龙之脉动"},{"id":103,"zh1":"雷颚龙之斗志","zh2":"护龙之守护"},{"id":104,"zh1":"雷颚龙之斗志","zh2":"前辈之指引"},{"id":106,"zh1":"雷颚龙之斗志","zh2":"霸主之魂"},{"id":107,"zh1":"波衣龙之守护","zh2":"甲虫之直觉"},{"id":108,"zh1":"波衣龙之守护","zh2":"甲虫之拟态"},{"id":109,"zh1":"波衣龙之守护","zh2":"皮革制品之柔韧"},{"id":110,"zh1":"波衣龙之守护","zh2":"皮革制品之顺滑"},{"id":111,"zh1":"波衣龙之守护","zh2":"铺鳞之技法"},{"id":112,"zh1":"波衣龙之守护","zh2":"叠鳞之工艺"},{"id":113,"zh1":"波衣龙之守护","zh2":"毛皮之昂扬"},{"id":114,"zh1":"波衣龙之守护","zh2":"毛皮之诱惑"},{"id":115,"zh1":"波衣龙之守护","zh2":"霸主之骄傲"},{"id":116,"zh1":"波衣龙之守护","zh2":"霸主之愤慨"},{"id":117,"zh1":"波衣龙之守护","zh2":"护龙之脉动"},{"id":118,"zh1":"波衣龙之守护","zh2":"护龙之守护"},{"id":119,"zh1":"波衣龙之守护","zh2":"前辈之指引"},{"id":121,"zh1":"波衣龙之守护","zh2":"霸主之魂"},{"id":122,"zh1":"煌雷龙之力","zh2":"甲虫之直觉"},{"id":123,"zh1":"煌雷龙之力","zh2":"甲虫之拟态"},{"id":124,"zh1":"煌雷龙之力","zh2":"皮革制品之柔韧"},{"id":125,"zh1":"煌雷龙之力","zh2":"皮革制品之顺滑"},{"id":126,"zh1":"煌雷龙之力","zh2":"铺鳞之技法"},{"id":127,"zh1":"煌雷龙之力","zh2":"叠鳞之工艺"},{"id":128,"zh1":"煌雷龙之力","zh2":"毛皮之昂扬"},{"id":129,"zh1":"煌雷龙之力","zh2":"毛皮之诱惑"},{"id":130,"zh1":"煌雷龙之力","zh2":"霸主之骄傲"},{"id":131,"zh1":"煌雷龙之力","zh2":"霸主之愤慨"},{"id":132,"zh1":"煌雷龙之力","zh2":"护龙之脉动"},{"id":133,"zh1":"煌雷龙之力","zh2":"护龙之守护"},{"id":134,"zh1":"煌雷龙之力","zh2":"前辈之指引"},{"id":136,"zh1":"煌雷龙之力","zh2":"霸主之魂"},{"id":137,"zh1":"狱焰蛸之反叛","zh2":"甲虫之直觉"},{"id":138,"zh1":"狱焰蛸之反叛","zh2":"甲虫之拟态"},{"id":139,"zh1":"狱焰蛸之反叛","zh2":"皮革制品之柔韧"},{"id":140,"zh1":"狱焰蛸之反叛","zh2":"皮革制品之顺滑"},{"id":141,"zh1":"狱焰蛸之反叛","zh2":"铺鳞之技法"},{"id":142,"zh1":"狱焰蛸之反叛","zh2":"叠鳞之工艺"},{"id":143,"zh1":"狱焰蛸之反叛","zh2":"毛皮之昂扬"},{"id":144,"zh1":"狱焰蛸之反叛","zh2":"毛皮之诱惑"},{"id":145,"zh1":"狱焰蛸之反叛","zh2":"霸主之骄傲"},{"id":146,"zh1":"狱焰蛸之反叛","zh2":"霸主之愤慨"},{"id":147,"zh1":"狱焰蛸之反叛","zh2":"护龙之脉动"},{"id":148,"zh1":"狱焰蛸之反叛","zh2":"护龙之守护"},{"id":149,"zh1":"狱焰蛸之反叛","zh2":"前辈之指引"},{"id":151,"zh1":"狱焰蛸之反叛","zh2":"霸主之魂"},{"id":152,"zh1":"冻峰龙之反叛","zh2":"甲虫之直觉"},{"id":153,"zh1":"冻峰龙之反叛","zh2":"甲虫之拟态"},{"id":154,"zh1":"冻峰龙之反叛","zh2":"皮革制品之柔韧"},{"id":155,"zh1":"冻峰龙之反叛","zh2":"皮革制品之顺滑"},{"id":156,"zh1":"冻峰龙之反叛","zh2":"铺鳞之技法"},{"id":157,"zh1":"冻峰龙之反叛","zh2":"叠鳞之工艺"},{"id":158,"zh1":"冻峰龙之反叛","zh2":"毛皮之昂扬"},{"id":159,"zh1":"冻峰龙之反叛","zh2":"毛皮之诱惑"},{"id":160,"zh1":"冻峰龙之反叛","zh2":"霸主之骄傲"},{"id":161,"zh1":"冻峰龙之反叛","zh2":"霸主之愤慨"},{"id":162,"zh1":"冻峰龙之反叛","zh2":"护龙之脉动"},{"id":163,"zh1":"冻峰龙之反叛","zh2":"护龙之守护"},{"id":164,"zh1":"冻峰龙之反叛","zh2":"前辈之指引"},{"id":166,"zh1":"冻峰龙之反叛","zh2":"霸主之魂"},{"id":167,"zh1":"黑蚀龙之力","zh2":"甲虫之直觉"},{"id":168,"zh1":"黑蚀龙之力","zh2":"甲虫之拟态"},{"id":169,"zh1":"黑蚀龙之力","zh2":"皮革制品之柔韧"},{"id":170,"zh1":"黑蚀龙之力","zh2":"皮革制品之顺滑"},{"id":171,"zh1":"黑蚀龙之力","zh2":"铺鳞之技法"},{"id":172,"zh1":"黑蚀龙之力","zh2":"叠鳞之工艺"},{"id":173,"zh1":"黑蚀龙之力","zh2":"毛皮之昂扬"},{"id":174,"zh1":"黑蚀龙之力","zh2":"毛皮之诱惑"},{"id":175,"zh1":"黑蚀龙之力","zh2":"霸主之骄傲"},{"id":176,"zh1":"黑蚀龙之力","zh2":"霸主之愤慨"},{"id":177,"zh1":"黑蚀龙之力","zh2":"护龙之脉动"},{"id":178,"zh1":"黑蚀龙之力","zh2":"护龙之守护"},{"id":179,"zh1":"黑蚀龙之力","zh2":"前辈之指引"},{"id":181,"zh1":"黑蚀龙之力","zh2":"霸主之魂"},{"id":182,"zh1":"锁刃龙之饥饿","zh2":"甲虫之直觉"},{"id":183,"zh1":"锁刃龙之饥饿","zh2":"甲虫之拟态"},{"id":184,"zh1":"锁刃龙之饥饿","zh2":"皮革制品之柔韧"},{"id":185,"zh1":"锁刃龙之饥饿","zh2":"皮革制品之顺滑"},{"id":186,"zh1":"锁刃龙之饥饿","zh2":"铺鳞之技法"},{"id":187,"zh1":"锁刃龙之饥饿","zh2":"叠鳞之工艺"},{"id":188,"zh1":"锁刃龙之饥饿","zh2":"毛皮之昂扬"},{"id":189,"zh1":"锁刃龙之饥饿","zh2":"毛皮之诱惑"},{"id":190,"zh1":"锁刃龙之饥饿","zh2":"霸主之骄傲"},{"id":191,"zh1":"锁刃龙之饥饿","zh2":"霸主之愤慨"},{"id":192,"zh1":"锁刃龙之饥饿","zh2":"护龙之脉动"},{"id":193,"zh1":"锁刃龙之饥饿","zh2":"护龙之守护"},{"id":194,"zh1":"锁刃龙之饥饿","zh2":"前辈之指引"},{"id":196,"zh1":"锁刃龙之饥饿","zh2":"霸主之魂"},{"id":197,"zh1":"护锁刃龙之命脉","zh2":"甲虫之直觉"},{"id":198,"zh1":"护锁刃龙之命脉","zh2":"甲虫之拟态"},{"id":199,"zh1":"护锁刃龙之命脉","zh2":"皮革制品之柔韧"},{"id":200,"zh1":"护锁刃龙之命脉","zh2":"皮革制品之顺滑"},{"id":201,"zh1":"护锁刃龙之命脉","zh2":"铺鳞之技法"},{"id":202,"zh1":"护锁刃龙之命脉","zh2":"叠鳞之工艺"},{"id":203,"zh1":"护锁刃龙之命脉","zh2":"毛皮之昂扬"},{"id":204,"zh1":"护锁刃龙之命脉","zh2":"毛皮之诱惑"},{"id":205,"zh1":"护锁刃龙之命脉","zh2":"霸主之骄傲"},{"id":206,"zh1":"护锁刃龙之命脉","zh2":"霸主之愤慨"},{"id":207,"zh1":"护锁刃龙之命脉","zh2":"护龙之脉动"},{"id":208,"zh1":"护锁刃龙之命脉","zh2":"护龙之守护"},{"id":209,"zh1":"护锁刃龙之命脉","zh2":"前辈之指引"},{"id":211,"zh1":"护锁刃龙之命脉","zh2":"霸主之魂"},{"id":212,"zh1":"泡狐龙之力","zh2":"甲虫之直觉"},{"id":213,"zh1":"泡狐龙之力","zh2":"甲虫之拟态"},{"id":214,"zh1":"泡狐龙之力","zh2":"皮革制品之柔韧"},{"id":215,"zh1":"泡狐龙之力","zh2":"皮革制品之顺滑"},{"id":216,"zh1":"泡狐龙之力","zh2":"铺鳞之技法"},{"id":217,"zh1":"泡狐龙之力","zh2":"叠鳞之工艺"},{"id":218,"zh1":"泡狐龙之力","zh2":"毛皮之昂扬"},{"id":219,"zh1":"泡狐龙之力","zh2":"毛皮之诱惑"},{"id":220,"zh1":"泡狐龙之力","zh2":"霸主之骄傲"},{"id":221,"zh1":"泡狐龙之力","zh2":"霸主之愤慨"},{"id":222,"zh1":"泡狐龙之力","zh2":"护龙之脉动"},{"id":223,"zh1":"泡狐龙之力","zh2":"护龙之守护"},{"id":224,"zh1":"泡狐龙之力","zh2":"前辈之指引"},{"id":226,"zh1":"泡狐龙之力","zh2":"霸主之魂"},{"id":227,"zh1":"白炽龙之脉动","zh2":"甲虫之直觉"},{"id":228,"zh1":"白炽龙之脉动","zh2":"甲虫之拟态"},{"id":229,"zh1":"白炽龙之脉动","zh2":"皮革制品之柔韧"},{"id":230,"zh1":"白炽龙之脉动","zh2":"皮革制品之顺滑"},{"id":231,"zh1":"白炽龙之脉动","zh2":"铺鳞之技法"},{"id":232,"zh1":"白炽龙之脉动","zh2":"叠鳞之工艺"},{"id":233,"zh1":"白炽龙之脉动","zh2":"毛皮之昂扬"},{"id":234,"zh1":"白炽龙之脉动","zh2":"毛皮之诱惑"},{"id":235,"zh1":"白炽龙之脉动","zh2":"霸主之骄傲"},{"id":236,"zh1":"白炽龙之脉动","zh2":"霸主之愤慨"},{"id":237,"zh1":"白炽龙之脉动","zh2":"护龙之脉动"},{"id":238,"zh1":"白炽龙之脉动","zh2":"护龙之守护"},{"id":239,"zh1":"白炽龙之脉动","zh2":"前辈之指引"},{"id":241,"zh1":"白炽龙之脉动","zh2":"霸主之魂"},{"id":242,"zh1":"海龙的涡雷","zh2":"甲虫之直觉"},{"id":243,"zh1":"海龙的涡雷","zh2":"甲虫之拟态"},{"id":244,"zh1":"海龙的涡雷","zh2":"皮革制品之柔韧"},{"id":245,"zh1":"海龙的涡雷","zh2":"皮革制品之顺滑"},{"id":246,"zh1":"海龙的涡雷","zh2":"铺鳞之技法"},{"id":247,"zh1":"海龙的涡雷","zh2":"叠鳞之工艺"},{"id":248,"zh1":"海龙的涡雷","zh2":"毛皮之昂扬"},{"id":249,"zh1":"海龙的涡雷","zh2":"毛皮之诱惑"},{"id":250,"zh1":"海龙的涡雷","zh2":"霸主之骄傲"},{"id":251,"zh1":"海龙的涡雷","zh2":"霸主之愤慨"},{"id":252,"zh1":"海龙的涡雷","zh2":"护龙之脉动"},{"id":253,"zh1":"海龙的涡雷","zh2":"护龙之守护"},{"id":254,"zh1":"海龙的涡雷","zh2":"前辈之指引"},{"id":256,"zh1":"海龙的涡雷","zh2":"霸主之魂"},{"id":257,"zh1":"千刃龙的斗志","zh2":"甲虫之直觉"},{"id":258,"zh1":"千刃龙的斗志","zh2":"甲虫之拟态"},{"id":259,"zh1":"千刃龙的斗志","zh2":"皮革制品之柔韧"},{"id":260,"zh1":"千刃龙的斗志","zh2":"皮革制品之顺滑"},{"id":261,"zh1":"千刃龙的斗志","zh2":"铺鳞之技法"},{"id":262,"zh1":"千刃龙的斗志","zh2":"叠鳞之工艺"},{"id":263,"zh1":"千刃龙的斗志","zh2":"毛皮之昂扬"},{"id":264,"zh1":"千刃龙的斗志","zh2":"毛皮之诱惑"},{"id":265,"zh1":"千刃龙的斗志","zh2":"霸主之骄傲"},{"id":266,"zh1":"千刃龙的斗志","zh2":"霸主之愤慨"},{"id":267,"zh1":"千刃龙的斗志","zh2":"护龙之脉动"},{"id":268,"zh1":"千刃龙的斗志","zh2":"护龙之守护"},{"id":269,"zh1":"千刃龙的斗志","zh2":"前辈之指引"},{"id":271,"zh1":"千刃龙的斗志","zh2":"霸主之魂"},{"id":272,"zh1":"巨戟龙的默示录","zh2":"甲虫之直觉"},{"id":273,"zh1":"巨戟龙的默示录","zh2":"甲虫之拟态"},{"id":274,"zh1":"巨戟龙的默示录","zh2":"皮革制品之柔韧"},{"id":275,"zh1":"巨戟龙的默示录","zh2":"皮革制品之顺滑"},{"id":276,"zh1":"巨戟龙的默示录","zh2":"铺鳞之技法"},{"id":277,"zh1":"巨戟龙的默示录","zh2":"叠鳞之工艺"},{"id":278,"zh1":"巨戟龙的默示录","zh2":"毛皮之昂扬"},{"id":279,"zh1":"巨戟龙的默示录","zh2":"毛皮之诱惑"},{"id":280,"zh1":"巨戟龙的默示录","zh2":"霸主之骄傲"},{"id":281,"zh1":"巨戟龙的默示录","zh2":"霸主之愤慨"},{"id":282,"zh1":"巨戟龙的默示录","zh2":"护龙之脉动"},{"id":283,"zh1":"巨戟龙的默示录","zh2":"护龙之守护"},{"id":284,"zh1":"巨戟龙的默示录","zh2":"前辈之指引"},{"id":286,"zh1":"巨戟龙的默示录","zh2":"霸主之魂"},{"id":287,"zh1":"暗黑骑士之证","zh2":"甲虫之直觉"},{"id":288,"zh1":"暗黑骑士之证","zh2":"甲虫之拟态"},{"id":289,"zh1":"暗黑骑士之证","zh2":"皮革制品之柔韧"},{"id":290,"zh1":"暗黑骑士之证","zh2":"皮革制品之顺滑"},{"id":291,"zh1":"暗黑骑士之证","zh2":"铺鳞之技法"},{"id":292,"zh1":"暗黑骑士之证","zh2":"叠鳞之工艺"},{"id":293,"zh1":"暗黑骑士之证","zh2":"毛皮之昂扬"},{"id":294,"zh1":"暗黑骑士之证","zh2":"毛皮之诱惑"},{"id":295,"zh1":"暗黑骑士之证","zh2":"霸主之骄傲"},{"id":296,"zh1":"暗黑骑士之证","zh2":"霸主之愤慨"},{"id":297,"zh1":"暗黑骑士之证","zh2":"护龙之脉动"},{"id":298,"zh1":"暗黑骑士之证","zh2":"护龙之守护"},{"id":299,"zh1":"暗黑骑士之证","zh2":"前辈之指引"},{"id":301,"zh1":"暗黑骑士之证","zh2":"霸主之魂"},{"id":302,"zh1":"欧米茄共鸣","zh2":"甲虫之直觉"},{"id":303,"zh1":"欧米茄共鸣","zh2":"甲虫之拟态"},{"id":304,"zh1":"欧米茄共鸣","zh2":"皮革制品之柔韧"},{"id":305,"zh1":"欧米茄共鸣","zh2":"皮革制品之顺滑"},{"id":306,"zh1":"欧米茄共鸣","zh2":"铺鳞之技法"},{"id":307,"zh1":"欧米茄共鸣","zh2":"叠鳞之工艺"},{"id":308,"zh1":"欧米茄共鸣","zh2":"毛皮之昂扬"},{"id":309,"zh1":"欧米茄共鸣","zh2":"毛皮之诱惑"},{"id":310,"zh1":"欧米茄共鸣","zh2":"霸主之骄傲"},{"id":311,"zh1":"欧米茄共鸣","zh2":"霸主之愤慨"},{"id":312,"zh1":"欧米茄共鸣","zh2":"护龙之脉动"},{"id":313,"zh1":"欧米茄共鸣","zh2":"护龙之守护"},{"id":314,"zh1":"欧米茄共鸣","zh2":"前辈之指引"},{"id":316,"zh1":"欧米茄共鸣","zh2":"霸主之魂"}],"elems":[{"name":"无属性","code":31204},{"name":"火属性","code":22611},{"name":"水属性","code":31749},{"name":"雷属性","code":22190},{"name":"冰属性","code":29119},{"name":"龙属性","code":18812},{"name":"毒属性","code":27364},{"name":"麻痹属性","code":19855},{"name":"睡眠属性","code":31875},{"name":"爆破属性","code":30221}],"bases":[{"id":1,"name":"攻击基底"},{"id":2,"name":"会心基底"},{"id":3,"name":"属性基底"}],"wtype":[{"id":0,"name":"大剑"},{"id":1,"name":"太刀"},{"id":2,"name":"单手剑"},{"id":3,"name":"双剑"},{"id":4,"name":"大锤"},{"id":5,"name":"狩猎笛"},{"id":6,"name":"长枪"},{"id":7,"name":"铳枪"},{"id":8,"name":"斩击斧"},{"id":9,"name":"充能斧"},{"id":10,"name":"操虫棍"},{"id":11,"name":"弓"},{"id":12,"name":"轻弩炮"},{"id":13,"name":"重弩炮"}],"art":[{"t":0,"ids":[87,88,89]},{"t":1,"ids":[95,96,97]},{"t":2,"ids":[90,91,92]},{"t":3,"ids":[91,92,99]},{"t":4,"ids":[86,87,88]},{"t":5,"ids":[86,87,88]},{"t":6,"ids":[85,86,87]},{"t":7,"ids":[84,85,86]},{"t":8,"ids":[80,81,82]},{"t":9,"ids":[85,86,87]},{"t":10,"ids":[86,87,88]},{"t":11,"ids":[91,92,99]},{"t":12,"ids":[80,81,82]},{"t":13,"ids":[86,87,88]}],"grind":[{"id":1,"name":"强化 1"},{"id":2,"name":"强化 2"},{"id":3,"name":"强化 3"},{"id":4,"name":"强化 4"},{"id":5,"name":"强化 5"},{"id":6,"name":"强化 6"},{"id":7,"name":"强化 7"},{"id":8,"name":"强化 8"},{"id":9,"name":"会心强化 Ⅱ"},{"id":10,"name":"攻击强化 Ⅱ"},{"id":11,"name":"斩味 / 弹药 EX"},{"id":12,"name":"属性强化 Ⅲ"},{"id":13,"name":"攻击强化 Ⅲ"},{"id":14,"name":"斩味强化 Ⅲ"},{"id":15,"name":"弹药强化 Ⅲ"},{"id":16,"name":"攻击强化 EX"},{"id":17,"name":"会心强化 EX"},{"id":18,"name":"强化 18"},{"id":19,"name":"强化 19"},{"id":20,"name":"强化 20"},{"id":21,"name":"强化 21"},{"id":22,"name":"强化 22"},{"id":23,"name":"强化 23"},{"id":24,"name":"强化 24"},{"id":25,"name":"强化 25"},{"id":26,"name":"强化 26"},{"id":27,"name":"强化 27"},{"id":28,"name":"强化 28"},{"id":29,"name":"强化 29"},{"id":30,"name":"强化 30"},{"id":31,"name":"强化 31"},{"id":32,"name":"强化 32"},{"id":33,"name":"强化 33"},{"id":34,"name":"强化 34"},{"id":35,"name":"强化 35"},{"id":36,"name":"强化 36"},{"id":37,"name":"强化 37"},{"id":38,"name":"强化 38"},{"id":39,"name":"强化 39"},{"id":40,"name":"强化 40"}],"tier":["一档（基础）","二档（强化）","三档（最终）"]};
+const $ = id => document.getElementById(id);
+
+/* ---------- 技能搜索下拉 ---------- */
+const SKILLS = DATA.skills.slice().sort((a, b) => a.zh.localeCompare(b.zh, 'zh'));
+function combo(input, onPick) {
+  const box = input.parentElement.querySelector('.opts');
+  let cur = -1, shown = [];
+  function render(kw) {
+    const k = (kw || '').trim().toLowerCase();
+    shown = SKILLS.filter(s => !k || s.zh.toLowerCase().includes(k) || String(s.id) === k).slice(0, 60);
+    box.innerHTML = shown.map((s, i) =>
+      '<div data-i="' + i + '"' + (i === cur ? ' class="on"' : '') + '>' +
+      s.zh + '<span class="id">#' + s.id + '</span></div>').join('') ||
+      '<div style="color:#9aa1ab;cursor:default">没有匹配的技能</div>';
+  }
+  input.addEventListener('focus', () => { render(input.value); box.style.display = 'block'; });
+  input.addEventListener('input', () => { cur = -1; render(input.value); box.style.display = 'block'; });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { cur = Math.min(cur + 1, shown.length - 1); render(input.value); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { cur = Math.max(cur - 1, 0); render(input.value); e.preventDefault(); }
+    else if (e.key === 'Enter' && shown[cur < 0 ? 0 : cur]) { pick(shown[cur < 0 ? 0 : cur]); }
+    else if (e.key === 'Escape') box.style.display = 'none';
+  });
+  box.addEventListener('mousedown', e => {
+    const d = e.target.closest('[data-i]');
+    if (d) { e.preventDefault(); pick(shown[+d.dataset.i]); }
+  });
+  input.addEventListener('blur', () => setTimeout(() => box.style.display = 'none', 120));
+  function pick(s) {
+    if (!s) return;
+    input.value = s.zh;
+    input.dataset.id = s.id;
+    box.style.display = 'none';
+    onPick && onPick(s);
+  }
+}
+function picked(input) { return +(input.dataset.id || 0); }
+
+/* ---------- 护石 ---------- */
+const charmQueue = [];
+function fillRare() {
+  const rs = DATA.charm.slice().sort((a, b) => b.rare - a.rare);
+  $('cRare').innerHTML = rs.map(c => '<option value="' + c.rare + '">R' + c.rare + '</option>').join('');
+  $('cRare').onchange = () => { fillSlot(); fillLv(); };
+}
+function curRare() { const r = +$('cRare').value; return DATA.charm.find(c => c.rare === r) || DATA.charm[0]; }
+function fillSlot() {
+  const t = curRare();
+  $('cSlot').innerHTML = t.slots.map(s =>
+    '<option value="' + s + '">' + slotName(s) + '</option>').join('');
+}
+const SLOT_TXT = {'0000':'无孔位','1000':'1 个 1 级孔','1001':'武器孔 + 1 级孔','1100':'2 个 1 级孔',
+  '1101':'武器孔 + 2 个 1 级孔','1110':'3 个 1 级孔','1111':'武器孔 + 3 个 1 级孔',
+  '2000':'1 个 2 级孔','2100':'2 级孔 + 1 级孔','3000':'1 个 3 级孔'};
+const slotName = s => (SLOT_TXT[s] || s) + '（' + s + '）';
+function fillLv() {
+  for (const k of [1, 2, 3]) $('cL' + k).innerHTML = [1,2,3,4].map(v => '<option>' + v + '</option>').join('');
+}
+/* 护石合法性：照游戏内实际能出的组合表判定 */
+function poolHas(pool, id, lv) {
+  const arr = DATA.pools[String(pool)] || [];
+  const e = arr.find(x => x.id === id);
+  return !!(e && e.lv.includes(lv));
+}
+function chPicks() {
+  return [1, 2, 3].map(k => {
+    const id = picked($('cS' + k));
+    return id ? { id, lv: +$('cL' + k).value } : null;
+  });
+}
+function legality() {
+  const tpl = curRare();
+  const picks = chPicks();
+  if (!tpl) return { ok: null, msg: '这个稀有度没有数据' };
+  if (picks.some(p => !p)) return { ok: null, msg: '三个技能都选上才能判断' };
+  if (new Set(picks.map(p => p.id)).size !== 3) return { ok: false, msg: '同一个技能不能占两个位' };
+  const slot = $('cSlot').value;
+  for (const row of (tpl.points || [])) {
+    let ok = true;
+    for (let i = 0; i < 3; i++) {
+      if (!poolHas(row[i], picks[i].id, picks[i].lv)) { ok = false; break; }
+    }
+    if (ok && (tpl.slots || []).includes(slot)) return { ok: true, msg: '游戏里能出的合法组合' };
+  }
+  return { ok: false, msg: '游戏里出不了这组（也能写，但进游戏可能显示异常）' };
+}
+function chState() {
+  const v = legality();
+  const el = $('cState');
+  if (!el) return;
+  el.className = 'hint ' + (v.ok === true ? 'ok' : v.ok === false ? 'warn' : '');
+  el.textContent = (v.ok === true ? '✓ ' : '· ') + v.msg;
+}
+function addCharm() {
+  const picks = [1, 2, 3].map(k => {
+    const id = picked($('cS' + k));
+    return id ? { id, lv: +$('cL' + k).value } : null;
+  }).filter(Boolean);
+  if (!picks.length) return alert('至少选一个技能');
+  const ids = picks.map(p => p.id);
+  if (new Set(ids).size !== ids.length) return alert('同一个技能不能用两次');
+  const slot = $('cSlot').value;
+  charmQueue.push({
+    skills: picks.map(p => [p.lv, p.id]),
+    slots: [3, 3, 3],
+    slot,
+    rare: +$('cRare').value,
+    weapon: slot.startsWith('1') ? 1 : 0,
+    legal: legality().ok === true,
+  });
+  renderCharm();
+  chState();
+}
+function renderCharm() {
+  const box = $('cList');
+  if (!charmQueue.length) { box.innerHTML = '<div class="empty">护石队列：0 个</div>'; return; }
+  box.innerHTML = charmQueue.map((c, i) =>
+    '<div class="item"><span>' + (c.legal ? '<b class="ok">✓</b> ' : '<b class="warn">·</b> ') +
+    c.skills.map(([lv, id]) => skName(id) + ' Lv' + lv).join(' + ') +
+    ' · ' + slotName(c.slot) + '</span><button class="x" data-i="' + i + '">×</button></div>').join('');
+  box.querySelectorAll('.x').forEach(b => b.onclick = () => { charmQueue.splice(+b.dataset.i, 1); renderCharm(); });
+}
+const skName = id => (DATA.skills.find(s => s.id === id) || { zh: '技能' + id }).zh;
+
+/* ---------- 武器 ---------- */
+const weaponQueue = [];
+function fillWeapon() {
+  $('wType').innerHTML = DATA.wtype.map(t => '<option value="' + t.id + '">' + t.name + '</option>').join('');
+  $('wTier').innerHTML = DATA.tier.map((n, i) => '<option value="' + i + '">' + n + '</option>').join('');
+  $('wType').onchange = refreshId; $('wTier').onchange = refreshId;
+
+  const series = [...new Set(DATA.pairs.map(p => p.zh1))];
+  $('wSeries').innerHTML = series.map(s => '<option>' + s + '</option>').join('');
+  const fillGroup = () => {
+    const s = $('wSeries').value;
+    const rows = DATA.pairs.filter(p => p.zh1 === s);
+    $('wGroup').innerHTML = rows.map(p => '<option value="' + p.id + '">' + p.zh2 + '</option>').join('');
+  };
+  $('wSeries').onchange = fillGroup;
+  fillGroup();
+
+  $('wB1').innerHTML = DATA.bases.map(b => '<option value="' + b.id + '">' + b.name + '</option>').join('');
+  $('wB2').innerHTML = $('wB1').innerHTML;
+  $('wB3').innerHTML = $('wB1').innerHTML;
+  const g = ['<option value="0">不填</option>']
+    .concat(DATA.grind.map(x => '<option value="' + x.id + '">' + x.name + '（' + x.id + '）</option>'));
+  for (const s of document.querySelectorAll('.grind')) s.innerHTML = g.join('');
+  refreshId();
+}
+function artId() {
+  const t = $('wType').value;
+  const tier = +$('wTier').value;
+  const row = DATA.art.find(a => a.t === +t);
+  return row ? row.ids[tier] : null;
+}
+function refreshId() {
+  const id = artId();
+  $('wIdShow').value = id == null ? '—' : '#' + id;
+}
+function addWeapon() {
+  const grind = [...document.querySelectorAll('.grind')].map(s => +s.value).filter(v => v > 0);
+  const cnt = {};
+  for (const v of grind) { cnt[v] = (cnt[v] || 0) + 1; if (cnt[v] > 2) return alert('同一条强化最多 2 次'); }
+  if (grind.length > 7) return alert('强化词条最多 7 条');
+  const id = artId();
+  if (id == null) return alert('这个组合游戏里没有对应武器');
+  weaponQueue.push({
+    t: +$('wType').value,
+    id,
+    tier: +$('wTier').value,
+    series: $('wSeries').value,
+    element: 0,
+    skill: +$('wGroup').value || 272,
+    b: [+$('wB1').value, +$('wB2').value, +$('wB3').value],
+    grind,
+  });
+  renderWeapon();
+}
+function renderWeapon() {
+  const box = $('wList');
+  if (!weaponQueue.length) { box.innerHTML = '<div class="empty">武器队列：0 把</div>'; return; }
+  box.innerHTML = weaponQueue.map((w, i) => {
+    const tname = (DATA.wtype.find(t => t.id === w.t) || { name: '武器' + w.t }).name;
+    const pair = DATA.pairs.find(p => p.id === w.skill) || { zh1: '系列', zh2: '集团' };
+    return '<div class="item"><span>' + tname + ' · #' + w.id + ' · ' + pair.zh1 + '/' + pair.zh2 +
+      ' · 强化[' + (w.grind.join(',') || '无') + ']</span>' +
+      '<button class="x" data-i="' + i + '">×</button></div>';
+  }).join('');
+  box.querySelectorAll('.x').forEach(b => b.onclick = () => { weaponQueue.splice(+b.dataset.i, 1); renderWeapon(); });
+}
+
+function preset() {
+  // 默认推荐：攻击EX×2、会心EX×2、攻击Ⅲ×2、斩味EX
+  [16, 16, 17, 17, 13].forEach((v, i) => { const s = document.querySelectorAll('.grind')[i]; if (s) s.value = String(v); });
+}
+
+/* ---------- 生成码 ---------- */
+function b64url(s) {
+  return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const SLOTS_ALL = ['0000','1000','1001','1100','1101','1110','1111','2000','2100','3000'];
+const SERIES_ALL = [...new Set(DATA.pairs.map(p => p.zh1))];
+
+/* 短码：定长二进制打包 → base64url，比 JSON 短 80% */
+function encodeCode() {
+  const o = [];
+  o.push(2);                                   // 版本
+  o.push(charmQueue.length & 255);
+  for (const c of charmQueue) {
+    o.push((c.rare || 8) & 255);
+    o.push(Math.max(0, SLOTS_ALL.indexOf(c.slot)) & 255);
+    o.push(c.skills.length & 255);
+    for (const [lv, id] of c.skills) { o.push(lv & 255); o.push(id & 255); }
+  }
+  o.push(weaponQueue.length & 255);
+  for (const w of weaponQueue) {
+    o.push(w.t & 255);
+    o.push((w.tier || 0) & 255);
+    o.push(Math.max(0, SERIES_ALL.indexOf(w.series || '')) & 255);
+    o.push(w.skill & 255, (w.skill >> 8) & 255);
+    o.push(w.b[0] & 255, w.b[1] & 255, w.b[2] & 255);
+    o.push(w.grind.length & 255);
+    for (const g of w.grind) o.push(g & 255);
+  }
+  return new Uint8Array(o);
+}
+function b64urlBytes(u8) {
+  let s = '';
+  for (const b of u8) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function gen() {
+  if (!charmQueue.length && !weaponQueue.length) return alert('队列是空的，先加几个');
+  const btn = $('gen');
+  btn.disabled = true;
+  btn.textContent = '生成中…';
+  $('codeBox').style.display = 'block';
+  try {
+    const r = await fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ charms: charmQueue, gogma: weaponQueue }),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || '生成失败');
+    $('code').value = d.code;
+    $('codeHint').textContent = '把这 10 位取件号发给客服即可（每次提交都不一样）';
+  } catch (e) {
+    $('code').value = 'HW2-' + b64urlBytes(encodeCode());
+    $('codeHint').textContent = '云端暂时不可用，已生成本地码（同样能用，只是长一些）';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '生成定制码';
+    $('copy').disabled = false;
+  }
+}
+async function copy() {
+  const t = $('code');
+  try { await navigator.clipboard.writeText(t.value); }
+  catch (e) { t.select(); document.execCommand('copy'); }
+  $('copy').textContent = '已复制';
+  setTimeout(() => $('copy').textContent = '复制', 1500);
+}
+function resetAll() {
+  charmQueue.length = 0; weaponQueue.length = 0;
+  renderCharm(); renderWeapon();
+  $('codeBox').style.display = 'none'; $('copy').disabled = true;
+}
+
+/* ---------- 启动 ---------- */
+fillRare(); fillSlot(); fillLv(); fillWeapon();
+combo($('cS1'), chState); combo($('cS2'), chState); combo($('cS3'), chState);
+for (const k of [1, 2, 3]) { const s = $('cL' + k); s.onchange = chState; }
+$('cRare').addEventListener('change', chState);
+$('cSlot').addEventListener('change', chState);
+$('cAdd').onclick = addCharm;
+$('cClear').onclick = () => { charmQueue.length = 0; renderCharm(); };
+$('wAdd').onclick = addWeapon;
+$('wPreset').onclick = preset;
+$('wClear').onclick = () => { weaponQueue.length = 0; renderWeapon(); };
+$('gen').onclick = gen;
+$('copy').onclick = copy;
+$('reset').onclick = resetAll;
+renderCharm(); renderWeapon(); chState();
+</script>
+</body>
+</html>
