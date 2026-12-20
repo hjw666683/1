@@ -9576,8 +9576,12 @@ window.HRFT_TEMPLATES = {
       this.footCount = el('span', '', ''); const keys = el('span'); keys.innerHTML = '<kbd>↑</kbd> <kbd>↓</kbd> 选择　<kbd>Enter</kbd> 确认'; this.foot.append(this.footCount, keys);
       pop.appendChild(this.foot); wrap.appendChild(pop); this.pop = pop;
 
-      btn.addEventListener('click', () => { if (this.pop.hidden) this.open(); else this.close(true); });
-      btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (this.pop.hidden) this.open(); } else if (e.key === 'Escape') this.close(true); });
+      // 触摸打开不自动弹软键盘：手机键盘的弹出/收起会改变可视高度并触发浏览器自动滚屏。
+      // 客户需要搜索时直接点弹层里的搜索框即可；鼠标/键盘仍自动聚焦搜索框。
+      this.touchLike = false; this._focusTimer = 0;
+      btn.addEventListener('pointerdown', e => { this.touchLike = e.pointerType === 'touch' || e.pointerType === 'pen'; });
+      btn.addEventListener('click', () => { if (this.pop.hidden) this.open(); else this.close(!this.touchLike); });
+      btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.touchLike = false; if (this.pop.hidden) this.open(); } else if (e.key === 'Escape') this.close(true); });
       this.input.addEventListener('input', () => this.filter(this.input.value, true));
       this.clearBtn.addEventListener('click', () => { this.input.value = ''; this.filter('', true); this.input.focus(); });
       this.input.addEventListener('keydown', e => {
@@ -9593,6 +9597,7 @@ window.HRFT_TEMPLATES = {
       this._pointerPicked = 0; this._gesture = null;
       this.list.addEventListener('pointerdown', e => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') this.touchLike = true;
         const row = e.target.closest('.search-option'); if (!row) return;
         this._gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, value: this.filtered[Number(row.dataset.index)].value, row, moved: false };
       });
@@ -9627,12 +9632,14 @@ window.HRFT_TEMPLATES = {
       const r = this.wrap.getBoundingClientRect(); const need = this.pop.offsetHeight || 300;
       const below = window.innerHeight - r.bottom; const above = r.top;
       this.wrap.classList.toggle('up', below < need + 10 && above > below);
-      setTimeout(() => { if (this.pop.hidden) return; try { this.input.focus({ preventScroll: true }); } catch (e) { this.input.focus(); } }, 0);
+      clearTimeout(this._focusTimer);
+      if (this.touchLike) { if (document.activeElement === this.btn) this.btn.blur(); return; }
+      this._focusTimer = setTimeout(() => { if (this.pop.hidden) return; try { this.input.focus({ preventScroll: true }); } catch (e) { this.input.focus(); } }, 0);
     }
     close(focusTrigger) {
-      if (this.pop.hidden) return; this.pop.hidden = true; this.wrap.classList.remove('open', 'up'); this.btn.setAttribute('aria-expanded', 'false');
+      if (this.pop.hidden) return; this.pop.hidden = true; this.wrap.classList.remove('open', 'up'); this.btn.setAttribute('aria-expanded', 'false'); clearTimeout(this._focusTimer);
       if (focusTrigger) { try { this.btn.focus({ preventScroll: true }); } catch (e) { this.btn.focus(); } }
-      else if (document.activeElement === this.input) this.input.blur();
+      else { const ae = document.activeElement; if (ae === this.input || ae === this.btn) ae.blur(); }
     }
     filter(query, resetActive) {
       const term = String(query || '').trim().toLocaleLowerCase();
