@@ -2,227 +2,434 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HRFT · 荒野定制码</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>HRFT · 荒野定制工坊</title>
 <style>
-:root {
-  --ink:#172033; --muted:#667085; --line:#e5e9f0; --paper:#ffffff; --wash:#f4f7fb;
-  --brand:#165dff; --brand-deep:#0b3dbd; --gold:#f6b84a; --ok:#0b7a53; --ok-bg:#eaf8f2; --bad:#c4322b; --bad-bg:#fff1ef;
-  --shadow:0 12px 32px rgba(18,42,84,.08); --radius:18px;
+/* HRFT 荒野定制工坊 · iOS 原生风格浅色版
+   Apple HIG：分组背景 #F2F2F7、纯白圆角卡片、SF/系统字体、系统蓝主操作、柔和大圆角、宽松留白。
+   荒野元素：低对比等高线、暖沙日晕、森林绿徽章与极简山脊插画，全部本地 SVG/CSS。 */
+:root{
+  --bg:#F2F2F7; --surface:rgba(255,255,255,.92); --surface-solid:#FFFFFF; --fill:rgba(118,118,128,.10); --fill2:rgba(118,118,128,.16);
+  --text:#1D1D1F; --secondary:#6E6E73; --tertiary:#8E8E93; --quaternary:#AEAEB2;
+  --separator:rgba(60,60,67,.12); --separator-soft:rgba(60,60,67,.075);
+  --blue:#007AFF; --blue-deep:#0066D6; --blue-soft:rgba(0,122,255,.09); --green:#1E8E4F; --green-soft:#E8F7EE; --red:#D70015; --red-soft:#FFECEB; --orange:#C86B12; --orange-soft:#FFF0DE;
+  --bronze:#9A7645; --sage:#4F8475;
+  --radius-xl:26px; --radius-lg:22px; --radius-md:16px; --radius-sm:12px;
+  --shadow-card:0 1px 2px rgba(27,39,51,.035),0 8px 28px rgba(43,55,72,.055);
+  --shadow-float:0 16px 44px rgba(27,39,51,.16),0 2px 8px rgba(27,39,51,.07);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei UI","Segoe UI",sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;background:
-  radial-gradient(900px 380px at 88% -80px,rgba(67,145,255,.13),transparent 70%),
-  radial-gradient(700px 320px at 0% 10%,rgba(246,184,74,.10),transparent 70%),var(--wash);font-size:15px;line-height:1.6}
-button,select,textarea{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}
-.hero{background:linear-gradient(118deg,#102446 0%,#143678 48%,#1b55bc 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 34px rgba(17,42,96,.18)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);pointer-events:none}
-.hero::before{width:380px;height:380px;right:-90px;top:-230px;box-shadow:0 0 0 36px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02)}
-.hero::after{width:120px;height:120px;left:8%;bottom:-85px;background:radial-gradient(circle,rgba(246,184,74,.30),transparent 68%);border:0}
-.hero-inner{display:flex;align-items:center;gap:18px;padding:30px 0 32px;position:relative;z-index:1}
-.brand-mark{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#ffd37a,#e7962c);display:grid;place-items:center;color:#192745;font-weight:900;font-size:26px;box-shadow:0 8px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45);flex:none}
-.hero h1{margin:0;font-size:30px;letter-spacing:.06em;line-height:1.25}
-.hero p{margin:5px 0 0;color:#cbdaf7;font-size:14px}
-.hero-badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.hero-badges span{font-size:12px;color:#e5efff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:4px 11px;border-radius:999px;white-space:nowrap}
-main{padding-bottom:28px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 16px}
-.tab{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.82);padding:15px 20px;display:grid;grid-template-columns:42px 1fr;column-gap:12px;text-align:left;align-items:center;color:var(--ink);font-size:18px;font-weight:800;transition:.2s;box-shadow:0 3px 12px rgba(25,49,88,.04)}
-.tab small{grid-column:2;font-size:12px;font-weight:500;color:var(--muted);margin-top:-2px}
-.tab-icon{grid-row:1/3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#eef3ff;color:var(--brand);font-size:18px}
-.tab:hover{border-color:#b9ccfa;transform:translateY(-1px)}
-.tab.active{border-color:var(--brand);background:linear-gradient(180deg,#ffffff,#f6f9ff);box-shadow:0 8px 22px rgba(22,93,255,.13)}
-.tab.active .tab-icon{background:var(--brand);color:#fff}
-.pane{display:none;animation:fade .22s ease-out}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(0,122,255,.38);outline-offset:2px}
+::selection{background:rgba(0,122,255,.18);color:var(--text)}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
+
+/* ---------- 浅色荒野氛围 ---------- */
+.scene-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.contours{position:absolute;inset:0;width:100%;height:100%;opacity:.11}
+.glow{position:absolute;border-radius:50%;filter:blur(10px)}
+.glow-warm{width:760px;height:560px;right:-200px;top:-160px;background:radial-gradient(closest-side,rgba(237,196,132,.34),rgba(237,196,132,0))}
+.glow-sage{width:680px;height:520px;left:-240px;top:460px;background:radial-gradient(closest-side,rgba(136,192,170,.24),rgba(136,192,170,0))}
+.scene-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(242,242,247,.36))}
+
+/* ---------- 顶部导航 ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(246,246,249,.78);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(60,60,67,.085)}
+.topbar-inner{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.crest{width:44px;height:44px;flex:none;display:block;border-radius:14px;box-shadow:0 4px 12px rgba(24,63,71,.2)}
+.crest svg{display:block;width:100%;height:100%}
+.brand-copy{display:flex;flex-direction:column;line-height:1.25}
+.brand-kicker{font-size:10.5px;font-weight:600;letter-spacing:.13em;color:var(--secondary)}
+.brand h1{margin:1px 0 0;font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em;color:var(--text)}
+.top-meta{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--secondary);font-size:12.5px;font-weight:500;white-space:nowrap}
+.top-meta .online{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600}
+.top-meta .online i{width:7px;height:7px;border-radius:50%;background:#34C759;box-shadow:0 0 0 3px rgba(52,199,89,.12)}
+.meta-sep{width:1px;height:12px;background:var(--separator)}
+
+/* ---------- 简介 Hero ---------- */
+main,.wrap>main{padding:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:32px;padding:38px 6px 26px}
+.eyebrow{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#8B6E45;line-height:1.5}
+.hero-copy h2{margin:9px 0 12px;font-size:clamp(36px,4.2vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.035em;color:#18181B}
+.hero-copy p{margin:0;max-width:570px;color:var(--secondary);font-size:16px;line-height:1.72;font-weight:400}
+.hero-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-steps span{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(60,60,67,.075);font-size:12px;color:#515157;box-shadow:0 1px 2px rgba(27,39,51,.03)}
+.hero-steps b{font-size:10px;font-weight:700;color:var(--sage);background:#E7F3EE;width:23px;height:23px;display:inline-grid;place-items:center;border-radius:50%;letter-spacing:.02em}
+.mobile-only{display:none}
+.hero-art{position:relative;height:206px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.72);box-shadow:0 12px 36px rgba(69,83,88,.08)}
+.sun-disc{position:absolute;width:126px;height:126px;border-radius:50%;right:52px;top:24px;background:radial-gradient(circle at 38% 34%,#FFE7B8,#E9B86B 72%,#D8A154);box-shadow:0 0 48px rgba(236,181,104,.42);opacity:.92}
+.hero-art svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:176px}
+.hero-art-label{position:absolute;left:22px;top:22px;display:flex;flex-direction:column;line-height:1.3}
+.hero-art-label span{font-size:13px;font-weight:650;letter-spacing:.08em;color:#385C54}
+.hero-art-label small{margin-top:3px;font-size:9px;letter-spacing:.18em;color:#8B806C;font-weight:600}
+
+/* ---------- 分段控件式页签 ---------- */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:#E7E7EC;border-radius:18px;margin:2px 0 25px}
+.tab{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;background:transparent;color:#55555C;padding:9px 12px;min-width:0;transition:background .18s,box-shadow .18s,color .18s}
+.tab:hover{background:rgba(255,255,255,.48)}
+.tab.active{background:#fff;color:var(--text);box-shadow:0 2px 7px rgba(27,39,51,.12),0 0 0 .5px rgba(0,0,0,.035)}
+.tab-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}
+.tab-icon svg{width:19px;height:19px}
+.tint-green{color:#23865A;background:#E4F4EC}.tint-orange{color:#BF6C10;background:#FFF0DE}.tint-blue{color:#0A73DB;background:#E7F2FF}
+.tint-yellow{color:#A97805;background:#FFF5D6}.tint-indigo{color:#4E5EDB;background:#ECEEFF}.tint-teal{color:#178A93;background:#E1F5F6}.tint-cyan{color:#1189A8;background:#E1F5FC}.tint-purple{color:#8148C8;background:#F3EAFD}.tint-pink{color:#C64A7A;background:#FDEAF2}.tint-red{color:#D05151;background:#FFECEA}.tint-mint{color:#2A9380;background:#E5F6F1}
+.tab-copy{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.3;min-width:0}
+.tab-copy strong{font-size:14.5px;font-weight:600;letter-spacing:-.005em;white-space:nowrap}
+.tab-copy small{margin-top:2px;font-size:11px;color:var(--secondary);white-space:nowrap;font-weight:400}
+.tab.active .tab-copy strong{color:#111113}
+.pane{display:none;animation:appear .22s ease-out}
 .pane.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.pane-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:8px 2px 14px}
-.pane-head h2,.list-head h2{margin:2px 0 0;font-size:22px;letter-spacing:.02em}
-.pane-head p{margin:0;max-width:540px;color:var(--muted);font-size:13px;text-align:right}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--brand);text-transform:uppercase}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.builder-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr);gap:16px;align-items:start}
-.form-card{padding:24px 26px}
-.result-card{padding:24px;position:sticky;top:14px;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%)}
-.form-row{display:grid;gap:14px}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pane-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 4px 16px}
+.pane-head h2{margin:4px 0 0;font-size:27px;line-height:1.25;font-weight:700;letter-spacing:-.025em;color:#1B1B1E}
+.pane-head p{margin:0;max-width:480px;text-align:right;color:var(--secondary);font-size:13px;line-height:1.68}
+
+/* ---------- 通用白色分组卡片 ---------- */
+.panel{background:var(--surface);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);outline:.5px solid rgba(60,60,67,.045);outline-offset:-1px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,.82fr);gap:17px;align-items:start}
+.form-panel{padding:23px 25px 24px}
+.panel-cap{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--separator-soft)}
+.panel-cap span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--text)}
+.panel-cap i{width:4px;height:15px;border-radius:3px;background:linear-gradient(180deg,#4FAE8A,#2C8D6D);display:inline-block}
+.panel-cap small{font-size:12px;color:var(--secondary);font-weight:400}
+.form-row{display:grid;gap:13px}
 .form-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .form-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>span,.skill-level>span{font-size:12px;color:#4b5568;font-weight:700}
-select{appearance:none;-webkit-appearance:none;width:100%;border:1px solid #d9e0eb;background-color:#f9fafc;background-image:linear-gradient(45deg,transparent 50%,#73809a 50%),linear-gradient(135deg,#73809a 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;border-radius:10px;padding:9px 34px 9px 12px;color:var(--ink);font-size:14px;transition:.15s;cursor:pointer}
-select:hover{border-color:#b6c6e4;background-color:#fff}
-select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,93,255,.12);background-color:#fff}
-.divider{display:flex;align-items:center;gap:10px;margin:20px 0 12px;color:#34425a;font-size:13px;font-weight:800}
-.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-.skill-line{display:grid;grid-template-columns:84px minmax(0,1fr) 118px;gap:10px;align-items:end;margin:10px 0}
-.skill-index{height:40px;display:flex;align-items:center;gap:8px;font-weight:700;color:#26344d}
-.skill-index i{width:26px;height:26px;border-radius:8px;background:#eef3ff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
-.skill-level{display:flex;flex-direction:column;gap:6px}
-.hint{margin:17px 0 0;padding:10px 12px;border-radius:11px;background:#f4f7fc;color:#627089;font-size:12px;line-height:1.75}
-.rolls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.roll-cell{display:flex;flex-direction:column;gap:6px}
-.roll-cell span{font-size:12px;color:#4b5568;font-weight:700}
-.verdict{border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin:10px 0 16px;line-height:1.7}
-.verdict.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #c5ebdc}
-.verdict.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #ffd6d2}
-.summary-label,.code-label{font-size:12px;font-weight:700;color:#7b879b;margin-bottom:5px}
-.summary{font-size:14px;line-height:1.8;font-weight:600;min-height:54px;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:13px;word-break:break-word}
-.code-box{font-family:Consolas,"SFMono-Regular","Cascadia Mono",monospace;font-size:12px;line-height:1.7;background:#eef4ff;border:1px solid #d7e4ff;color:#143f8f;border-radius:11px;padding:10px 12px;word-break:break-all;min-height:45px;margin-bottom:14px}
-.btn{border:1px solid transparent;border-radius:11px;padding:9px 17px;font-weight:700;font-size:14px;transition:.16s;white-space:nowrap}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(22,93,255,.22)}
-.btn.primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
-.btn.soft{background:#eef3ff;color:#1748ad;border-color:#dce7ff}
-.btn.soft:hover{background:#e3edff}
-.btn.ghost{background:#fff;color:#4b5568;border-color:var(--line)}
-.btn.ghost:hover{border-color:#c7d0de;background:#fafbfc}
-.btn.wide{width:100%;padding:11px 16px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-.assert-note{margin:12px 0 0;color:#8a94a6;font-size:11px;line-height:1.7}
-.list-card{margin-top:18px;padding:22px 24px}
-.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.list-head h2 em{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;margin-left:4px;border-radius:999px;background:#eef3ff;color:var(--brand);font-size:13px;vertical-align:2px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field>span,.skill-level>span,.roll-cell>span{font-size:12.5px;font-weight:600;color:#55555C;letter-spacing:.01em}
+.divider{display:flex;align-items:center;gap:8px;margin:19px 0 11px;color:#333337;font-size:13px;font-weight:600}
+.divider::before{content:"";width:4px;height:13px;border-radius:3px;background:#52A98A;flex:none}
+.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--separator),transparent)}
+.divider em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--secondary);white-space:nowrap}
+.hint{margin:16px 0 0;padding:11px 13px;border-radius:13px;background:#F5F5F7;color:var(--secondary);font-size:12px;line-height:1.7}
+.rule-note{display:flex;gap:9px;margin-top:15px;padding:10px 12px;border-radius:13px;background:#F7F6F2;border:1px solid rgba(154,118,69,.085)}
+.rule-note span{flex:none;font-size:11px;color:#8D6C3D;font-weight:600;background:#F4EADB;border-radius:6px;height:fit-content;padding:1px 7px;margin-top:1px}
+.rule-note p{margin:0;font-size:11.5px;line-height:1.7;color:#77736C}
+.skill-line{display:grid;grid-template-columns:92px minmax(0,1fr) 108px;gap:11px;align-items:end;margin:10px 0}
+.skill-index{display:flex;align-items:center;gap:7px;height:44px;font-weight:600;color:#4A4A50;font-size:13px}
+.skill-index i{font-style:normal;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--orange);background:var(--orange-soft)}
+.skill-level{display:flex;flex-direction:column;gap:7px}
+.rolls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.roll-cell{display:flex;flex-direction:column;gap:7px;min-width:0}
+
+/* 原生选择框（无脚本回退）；脚本运行时隐藏并替换为 Apple 风搜索选择器 */
+select{appearance:none;width:100%;min-height:44px;border:1px solid transparent;background-color:rgba(118,118,128,.095);border-radius:12px;padding:10px 32px 10px 13px;color:var(--text);font-size:14px;outline:none}
+.native-enhanced{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;pointer-events:none!important;overflow:hidden!important}
+.search-select{position:relative;min-width:0;width:100%}
+.search-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(118,118,128,.095);border:1px solid transparent;border-radius:12px;padding:10px 13px;color:var(--text);text-align:left;font-size:14px;font-weight:400;line-height:1.45;transition:background .16s,border-color .16s,box-shadow .16s}
+.search-trigger:hover{background:rgba(118,118,128,.13)}
+.search-trigger:focus-visible{outline:none;background:#fff;border-color:rgba(0,122,255,.72);box-shadow:0 0 0 3.5px rgba(0,122,255,.16)}
+.search-select.open .search-trigger{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3.5px rgba(0,122,255,.15)}
+.search-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.search-value.placeholder{color:var(--tertiary)}
+.search-chevron{flex:none;width:7px;height:7px;border-right:1.7px solid var(--tertiary);border-bottom:1.7px solid var(--tertiary);transform:translateY(-2px) rotate(45deg);transition:transform .18s;margin:0 3px 0 1px}
+.search-select.open .search-chevron{transform:translateY(2px) rotate(225deg);border-color:var(--blue)}
+.search-pop{position:absolute;z-index:90;left:0;right:0;top:calc(100% + 7px);min-width:250px;background:rgba(255,255,255,.985);border:1px solid rgba(60,60,67,.1);border-radius:16px;box-shadow:var(--shadow-float);overflow:hidden;animation:popDown .15s ease-out}
+.search-select.up .search-pop{top:auto;bottom:calc(100% + 7px);animation-name:popUp}
+@keyframes popDown{from{opacity:0;transform:translateY(-5px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes popUp{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:none}}
+.search-head{display:flex;align-items:center;gap:8px;margin:8px;padding:8px 10px;background:rgba(118,118,128,.1);border-radius:10px}
+.search-icon{display:flex;color:var(--tertiary);flex:none}
+.search-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:14px;line-height:1.5;padding:0}
+.search-input::placeholder{color:var(--tertiary)}
+.search-clear{width:20px;height:20px;flex:none;border:0;background:rgba(118,118,128,.28);color:#fff;border-radius:50%;font-size:13px;line-height:19px;padding:0;display:none;font-weight:500}
+.search-input:not(:placeholder-shown)+.search-clear{display:block}
+.search-list{max-height:260px;overflow:auto;padding:0 6px 6px;scrollbar-width:thin;scrollbar-color:#C7C7CC transparent;overscroll-behavior:contain}
+.search-list::-webkit-scrollbar{width:6px}.search-list::-webkit-scrollbar-thumb{background:#C7C7CC;border-radius:6px}
+.search-option{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;padding:9px 11px;font-size:14px;color:#2C2C30;cursor:pointer;line-height:1.45}
+.search-option:hover,.search-option.is-active{background:#EBF4FF;color:#0062CE}
+.search-option.is-selected{color:var(--blue);font-weight:600}
+.search-option.is-selected::after{content:"✓";font-size:12px;color:var(--blue);flex:none;font-weight:600}
+.search-tag{font-size:11px;color:var(--tertiary);margin-left:6px;white-space:nowrap}
+.search-empty{padding:24px 12px;text-align:center;color:var(--secondary);font-size:13px}
+.search-foot{padding:8px 14px;border-top:1px solid var(--separator-soft);color:var(--secondary);font-size:11px;display:flex;justify-content:space-between;gap:10px;background:#FAFAFC}
+.search-foot kbd{font-family:var(--font);font-size:10px;border:1px solid rgba(60,60,67,.16);border-bottom-width:1.5px;border-radius:4px;padding:0 4px;color:#636366;background:#fff}
+
+/* ---------- 实时检定 ---------- */
+.result-card{padding:22px 22px 21px;position:sticky;top:86px;background:linear-gradient(180deg,#FFFFFF 0%,#FCFCFD 100%)}
+.result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.result-top .eyebrow{color:#6A6A70;font-size:10px;letter-spacing:.1em}
+.seal{font-size:10px;letter-spacing:.06em;color:#93815F;border-radius:999px;padding:2px 8px;background:#F7F0E4;font-weight:600}
+.verdict{border-radius:13px;padding:11px 12px;font-size:13px;font-weight:600;margin:10px 0 17px;line-height:1.65}
+.verdict.ok{background:var(--green-soft);color:var(--green)}
+.verdict.bad{background:var(--red-soft);color:var(--red)}
+.summary-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--tertiary);margin-bottom:6px}
+.summary{font-size:14px;line-height:1.8;font-weight:400;min-height:98px;padding-bottom:15px;margin-bottom:16px;border-bottom:1px solid var(--separator-soft);color:#333337;word-break:break-word}
+.btn{border:0;border-radius:13px;padding:10px 18px;font-weight:600;font-size:14px;letter-spacing:0;transition:background .15s,transform .12s,opacity .15s,box-shadow .15s;white-space:nowrap;line-height:1.45;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 7px rgba(0,122,255,.22)}
+.btn.primary:hover{background:#0070EA}
+.btn.primary:active{background:#0064D2;transform:scale(.985)}
+.btn.soft{background:var(--blue-soft);color:var(--blue-deep)}
+.btn.soft:hover{background:rgba(0,122,255,.14)}
+.btn.ghost{background:rgba(118,118,128,.11);color:#3A3A3C}
+.btn.ghost:hover{background:rgba(118,118,128,.17)}
+.btn.wide{width:100%;min-height:46px;font-size:15px}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+.assert-note{margin:12px 0 0;color:var(--secondary);font-size:11.5px;line-height:1.7}
+
+/* ---------- 成品套餐模板 ---------- */
+.tpl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px;padding:0 2px}
+.segmented{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#E4E4EA;border-radius:12px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.segmented::-webkit-scrollbar{display:none}
+.seg-btn{border:0;background:transparent;color:#4A4A50;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:.15s;line-height:1.45}
+.seg-btn:hover{color:#1D1D1F}
+.seg-btn.active{background:#fff;color:#1D1D1F;font-weight:600;box-shadow:0 2px 6px rgba(27,39,51,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.seg-btn span{font-size:10.5px;font-weight:600;color:#8E8E93;background:rgba(118,118,128,.11);border-radius:999px;padding:0 6px;min-width:20px;text-align:center;line-height:1.65}
+.seg-btn.active span{color:var(--blue);background:rgba(0,122,255,.095)}
+.tpl-search{margin-left:auto;display:flex;align-items:center;gap:7px;flex:1;max-width:300px;min-width:210px;background:rgba(118,118,128,.115);border-radius:12px;padding:0 11px;height:39px;color:var(--tertiary)}
+.tpl-search:focus-within{background:#fff;box-shadow:0 0 0 1px var(--blue),0 0 0 4px rgba(0,122,255,.13)}
+.tpl-search svg{width:16px;height:16px;flex:none}
+.tpl-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px;color:var(--text);padding:0;-webkit-appearance:none}
+.tpl-search input::placeholder{color:var(--tertiary)}
+.tpl-search input::-webkit-search-cancel-button{display:none}
+.tpl-search button{display:none;width:18px;height:18px;border:0;border-radius:50%;background:rgba(118,118,128,.3);color:#fff;font-size:12px;line-height:18px;padding:0;flex:none}
+.tpl-search input:not(:placeholder-shown)+button{display:block}
+.tpl-info{display:flex;justify-content:space-between;gap:12px;padding:0 5px;margin-bottom:11px;font-size:12px;color:var(--secondary)}
+.tpl-info b{color:#3A3A3C;font-weight:600}
+.template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.tpl-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius-lg);padding:19px 19px 17px;box-shadow:var(--shadow-card);outline:.5px solid rgba(60,60,67,.05);outline-offset:-1px;transition:transform .18s,box-shadow .18s;min-width:0}
+.tpl-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,39,51,.035),0 14px 34px rgba(43,55,72,.09)}
+.tpl-card.is-added{border-color:rgba(52,199,89,.38);outline-color:rgba(52,199,89,.2)}
+.tpl-top{display:flex;align-items:flex-start;gap:11px}
+.tpl-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tpl-icon svg{width:22px;height:22px}
+.tpl-heading{min-width:0;flex:1}
+.tpl-kicker{display:block;font-size:11px;font-weight:600;color:var(--secondary);letter-spacing:.02em;line-height:1.45}
+.tpl-title{margin:1px 0 0;font-size:17px;line-height:1.36;font-weight:650;letter-spacing:-.012em;color:#1B1B1E;overflow-wrap:anywhere}
+.tpl-desc{margin:11px 0 13px;font-size:13px;line-height:1.68;color:var(--secondary);flex:1}
+.tpl-skills{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 15px}
+.skill-chip{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:8px;background:#F3F3F6;color:#3A3A3C;font-size:12.5px;font-weight:500;line-height:1.5}
+.skill-chip b{color:var(--blue);font-weight:650;font-size:12px}
+.tpl-specs{display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:13px;background:#F7F7F9;margin:0 0 16px}
+.tpl-spec{display:flex;flex-direction:column;gap:1px}
+.tpl-spec span{font-size:10.5px;color:var(--tertiary);font-weight:500;letter-spacing:.02em;line-height:1.5}
+.tpl-spec b{font-size:12.5px;color:#333337;font-weight:550;line-height:1.58;overflow-wrap:anywhere}
+.pkg-items{display:flex;flex-direction:column;gap:7px;margin:0 0 16px}
+.pkg-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;background:#F7F7F9}
+.pkg-mini{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;flex:none}
+.pkg-mini svg{width:16px;height:16px}
+.pkg-copy{display:flex;flex-direction:column;min-width:0;line-height:1.4}
+.pkg-copy small{font-size:10.5px;color:var(--tertiary);font-weight:500}
+.pkg-copy strong{font-size:13px;color:#2C2C30;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:2px}
+.tpl-meta{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--secondary);white-space:nowrap}
+.tpl-meta svg{width:13px;height:13px;color:#34A56F}
+.tpl-add{border-radius:999px;padding:7px 16px;font-size:13px;min-height:34px}
+.tpl-add.is-done{background:#34C759;box-shadow:0 2px 7px rgba(52,199,89,.24)}
+.template-empty{grid-column:1/-1;padding:54px 20px;text-align:center;background:rgba(255,255,255,.72);border:1px dashed rgba(60,60,67,.18);border-radius:22px;color:var(--secondary);font-size:14px}
+.template-empty b{display:block;color:#3A3A3C;font-size:16px;margin-bottom:5px;font-weight:600}
+
+/* ---------- 委托清单 ---------- */
+.list-card{margin-top:20px;padding:21px 23px 22px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.list-title{display:flex;align-items:center;gap:11px}
+.cart-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#0A73DB;background:#E7F2FF;flex:none}
+.cart-icon svg{width:20px;height:20px}
+.list-title .eyebrow{font-size:9.5px;color:#8B6E45;letter-spacing:.13em}
+.list-head h2{margin:1px 0 0;font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;color:#1B1B1E}
+.list-head h2 em{font-style:normal;display:inline-grid;place-items:center;min-width:23px;height:22px;padding:0 6px;margin-left:7px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:11.5px;font-weight:650;letter-spacing:0}
 .list-actions{display:flex;gap:8px}
-.list-items{display:flex;flex-direction:column;gap:7px;min-height:50px}
-.empty-list{border:1px dashed #d4dce9;border-radius:12px;color:#8691a5;font-size:13px;padding:18px;text-align:center;background:#fafbfe}
-.list-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;font-size:13px}
-.list-row .num{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--brand);background:#eaf1ff}
-.list-row .txt{flex:1;min-width:0;word-break:break-word}
-.list-row .mini-code{display:block;color:#7b879b;font-family:Consolas,monospace;font-size:11px;margin-top:2px;word-break:break-all}
-.remove{border:0;background:transparent;color:#a0a9b8;font-size:18px;line-height:1;padding:3px 7px;border-radius:7px;flex:none}
-.remove:hover{background:#fff0ee;color:var(--bad)}
-.batch-wrap{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:end;margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}
-.batch-wrap label{grid-column:1/-1;font-size:12px;font-weight:800;color:#3d4b63}
-.batch-wrap textarea{grid-column:1;width:100%;resize:vertical;min-height:68px;border:1px solid #d9e0eb;border-radius:12px;background:#f8fbff;color:#123c82;font-family:Consolas,monospace;font-size:12px;line-height:1.75;padding:10px 12px;word-break:break-all}
-.batch-wrap textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,93,255,.10)}
-.pickup-box{margin-top:17px;padding:18px 20px;border-radius:15px;border:1px solid #bfe5d4;background:linear-gradient(120deg,#edf9f3,#f7fcfa);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.pickup-box[hidden]{display:none}
-.pickup-info{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pickup-info span{font-size:12px;font-weight:800;letter-spacing:.08em;color:#167454}
-.pickup-info strong{font-family:Consolas,"SFMono-Regular",monospace;font-size:30px;line-height:1.35;letter-spacing:.14em;color:#0b4938;word-break:break-all}
-.pickup-info p{margin:0;color:#56766b;font-size:12px}
-.pickup-error{margin-top:15px;padding:11px 14px;border-radius:11px;background:var(--bad-bg);border:1px solid #ffd6d2;color:var(--bad);font-size:13px;font-weight:600}
-.pickup-error[hidden]{display:none}
-footer{text-align:center;color:#95a0b3;font-size:12px;padding:22px 0 6px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);background:#16213a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.24);opacity:0;pointer-events:none;transition:.22s;z-index:99}
+.list-actions .btn{min-height:36px;padding:7px 16px;font-size:13.5px;border-radius:999px}
+.list-items{display:flex;flex-direction:column;gap:7px;min-height:52px}
+.empty-list{border-radius:14px;background:#F7F7F9;color:var(--secondary);font-size:13px;padding:17px;text-align:center}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:#F7F7F9;font-size:13px;color:#333337;transition:background .15s}
+.list-row:hover{background:#F2F2F6}
+.list-row .num{width:25px;height:25px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:650;font-size:10px;color:#0A6FD8;background:#E7F2FF}
+.list-row .txt{flex:1;min-width:0;word-break:break-word;line-height:1.6}
+.remove{border:0;background:transparent;color:var(--tertiary);font-size:19px;line-height:1;padding:2px 7px;border-radius:50%;flex:none;width:28px;height:28px}
+.remove:hover{background:rgba(215,0,21,.08);color:var(--red)}
+.pickup-box{margin-top:15px;padding:17px 19px;border-radius:18px;background:linear-gradient(135deg,#E9F8EF,#F2FBF5);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.pickup-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pickup-info span{font-size:11px;font-weight:650;letter-spacing:.1em;color:#218453}
+.pickup-info strong{font-family:var(--mono);font-size:29px;line-height:1.4;letter-spacing:.12em;color:#105C39;word-break:break-all;font-weight:700}
+.pickup-info p{margin:0;color:#5B8470;font-size:12px}
+.pickup-error{margin-top:14px;padding:11px 14px;border-radius:13px;background:var(--red-soft);color:var(--red);font-size:12.5px;font-weight:500;line-height:1.7}
+footer{text-align:center;color:var(--tertiary);font-size:11.5px;letter-spacing:.015em;padding:24px 0 10px}
+footer i{font-style:normal;margin:0 5px;color:#C2C2C7}
+.foot-brand{color:var(--sage);font-weight:700;letter-spacing:.08em;margin-right:3px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:rgba(29,29,31,.9);color:#fff;backdrop-filter:blur(16px);padding:10px 19px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:200;white-space:nowrap;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1040px){
+  .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{height:186px}.hero-art-label{left:18px}
+}
 @media(max-width:920px){
-  .hero-badges{display:none}.builder-grid{grid-template-columns:1fr}.result-card{position:static}
-  .pane-head{display:block}.pane-head p{text-align:left;margin-top:6px}
-  .rolls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr;padding-top:28px;gap:18px}.hero-art{display:none}.mobile-only{display:inline}
+  .studio-grid{grid-template-columns:1fr}.result-card{position:static}
+  .pane-head{display:block}.pane-head p{text-align:left;margin-top:6px;max-width:none}
+  .rolls{grid-template-columns:repeat(3,minmax(0,1fr))}.summary{min-height:0}
+  .tab-copy small{display:none}
 }
 @media(max-width:640px){
-  .wrap{width:min(100% - 22px,1180px)}.hero h1{font-size:24px}.hero p{font-size:12px}.hero-inner{padding:22px 0}
-  .tabs{grid-template-columns:1fr}.tab{padding:12px 15px}.form-card,.result-card,.list-card{padding:18px 15px}
-  .form-row.two,.form-row.three{grid-template-columns:1fr}.rolls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .skill-line{grid-template-columns:70px minmax(0,1fr) 86px;gap:7px}.skill-index i{display:none}
-  .list-head{align-items:flex-start;flex-direction:column}.batch-wrap{grid-template-columns:1fr}.batch-wrap button{width:100%}
-  .pickup-box{align-items:stretch;flex-direction:column}.pickup-info strong{font-size:24px}
+  .wrap{width:calc(100% - 30px)}
+  .topbar-inner{height:60px;gap:10px}.crest{width:39px;height:39px;border-radius:12px}.brand{gap:10px}.brand h1{font-size:19.5px}.brand-kicker{font-size:9.5px;letter-spacing:.1em}
+  .top-meta>span:last-child,.meta-sep{display:none}
+  .hero{padding:25px 3px 20px;gap:0}.hero-copy h2{font-size:35px;margin:7px 0 10px}.hero-copy p{font-size:14px;line-height:1.72}.hero-steps{gap:6px;margin-top:16px}.hero-steps span{font-size:11px;padding:5px 9px 5px 5px;gap:5px}.hero-steps b{width:21px;height:21px;font-size:9px}
+  .tabs{margin-bottom:20px;border-radius:16px}.tab{padding:9px 5px;gap:6px;border-radius:13px}.tab-icon{width:27px;height:27px;border-radius:8px}.tab-icon svg{width:16px;height:16px}.tab-copy strong{font-size:13px}
+  .pane-head{margin-bottom:13px}.pane-head h2{font-size:24px}.pane-head p{font-size:12.5px}
+  .form-panel,.result-card,.list-card{padding:17px 15px}
+  .panel{border-radius:23px}
+  .form-row.two,.form-row.three{grid-template-columns:1fr;gap:11px}
+  .rolls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.roll-cell:last-child{grid-column:1/-1}
+  .skill-line{grid-template-columns:66px minmax(0,1fr) 82px;gap:7px}.skill-index i{display:none}.skill-index{font-size:12px}.search-trigger,.search-select{font-size:14px}
+  .divider em{display:none}.panel-cap small{display:none}.search-list{max-height:238px}.search-pop{min-width:0}.search-foot{display:none}
+  .tpl-toolbar{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:11px}.segmented{align-self:flex-start}.tpl-search{max-width:none;width:100%;min-width:0;height:40px;margin-left:0}
+  .template-grid{grid-template-columns:1fr;gap:12px}.tpl-card{border-radius:22px;padding:18px 17px 16px}.tpl-title{font-size:17px}
+  .list-head{align-items:flex-start;flex-direction:column;gap:10px}.list-actions{width:100%}.list-actions .btn{flex:1}
+  .pickup-box{align-items:stretch;flex-direction:column;gap:10px}.pickup-info strong{font-size:24px;letter-spacing:.08em}
+  footer{font-size:10.5px;padding-top:19px}footer i{margin:0 3px}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div class="brand-mark" aria-hidden="true">荒</div>
-    <div>
-      <h1>HRFT · 荒野定制码</h1>
-      <p>怪物猎人：荒野 · 护石定制与巨戟龙武器定制，选好后生成一个取件码发给客服</p>
+<!-- 很淡的荒野等高线、日轮与暖沙色光晕，给干净的浅色界面一点禁忌之地的气息 -->
+<div class="scene-bg" aria-hidden="true">
+  <div class="glow glow-warm"></div><div class="glow glow-sage"></div>
+  <svg class="contours" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#776143" stroke-width="1.15">
+      <path d="M-80 760 C 170 600 260 720 420 610 S 650 430 810 520 S 1010 690 1190 560 S 1420 370 1580 450"/>
+      <path d="M-60 820 C 190 650 300 770 480 650 S 700 480 860 570 S 1070 730 1240 600 S 1450 430 1610 520"/>
+      <path d="M-90 885 C 220 700 350 830 540 710 S 760 540 920 635 S 1120 770 1300 660 S 1510 520 1660 610"/>
+      <path d="M-40 945 C 260 770 410 890 600 775 S 820 610 980 710 S 1170 825 1360 725 S 1560 610 1700 710"/>
+      <path d="M60 950 C 100 870 145 820 220 835 C 280 848 300 888 275 950"/>
+      <path d="M25 965 C 90 845 165 790 250 812 C 335 835 370 900 335 980"/>
+      <path d="M-10 980 C 80 810 180 760 270 790 C 380 824 420 910 380 1000"/>
+    </g>
+    <g fill="none" stroke="#5A8E80" stroke-opacity=".45">
+      <circle cx="1160" cy="160" r="120"/><circle cx="1160" cy="160" r="142" stroke-dasharray="2 10"/>
+      <path d="M1160 0 V 320 M 1000 160 H 1320" stroke-dasharray="4 12"/>
+    </g>
+    <g fill="#A9854F" fill-opacity=".32"><path d="M1090 90l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><circle cx="1270" cy="230" r="2.3"/><circle cx="1040" cy="245" r="1.7"/></g>
+  </svg>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="crest" aria-hidden="true">
+        <svg viewBox="0 0 52 52">
+          <defs><linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38776f"/><stop offset="1" stop-color="#183f47"/></linearGradient><linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1cf"/><stop offset="1" stop-color="#e3bd79"/></linearGradient></defs>
+          <rect x="1" y="1" width="50" height="50" rx="14" fill="url(#crestBg)"/>
+          <circle cx="26" cy="26" r="19" fill="none" stroke="#d9c79d" stroke-opacity=".34" stroke-width="1"/>
+          <path d="M7 36 19.5 19l6.2 8.5L30 22l12 14z" fill="url(#crestGold)"/>
+          <path d="M19.5 19l2.6 10 4.1-1.9z" fill="#fff6df" fill-opacity=".55"/>
+          <circle cx="34.8" cy="13.7" r="2" fill="#ffe5aa"/><path d="M34.8 8.2v3M34.8 16.4v.1" stroke="#ffe5aa" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-copy"><span class="brand-kicker">HRFT · 荒野定制码</span><h1>荒野定制工坊</h1></div>
     </div>
-    <div class="hero-badges"><span>HRFT 取件码</span><span>规则实时校验</span><span>客服生成存档</span></div>
+    <div class="top-meta"><span class="online"><i></i>在线出码</span><span class="meta-sep"></span><span>为每一位猎人定制</span></div>
   </div>
 </header>
 
-<main class="wrap">
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">MONSTER HUNTER WILDS · FORBIDDEN LANDS</span>
+      <h2>为禁忌之地，<br class="mobile-only">备好你的装备。</h2>
+      <p>成品套餐随心挑，也可以自己细调护石与巨戟龙武器。规则实时校验，选完生成一个 HRFT 取件码交给客服。</p>
+      <div class="hero-steps"><span><b>01</b>选择配置或成品模板</span><span><b>02</b>加入委托清单</span><span><b>03</b>生成取件码</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun-disc"></div>
+      <svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMax meet">
+        <defs><linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d2c8"/><stop offset="1" stop-color="#dfece6" stop-opacity=".18"/></linearGradient><linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ad9e"/><stop offset="1" stop-color="#d8e9e0" stop-opacity=".2"/></linearGradient><linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a8f80"/><stop offset="1" stop-color="#e6d8bf" stop-opacity=".12"/></linearGradient></defs>
+        <path d="M0 156 58 103l29 25 46-76 30 45 24-22 38 77 41-48 29 35 36-61 29 59z" fill="url(#ridgeFar)" opacity=".64"/>
+        <path d="M-10 172 38 125l38 31 36-44 38 45 28-24 48 44 43-48 42 46 38-32 40 28z" fill="url(#ridgeMid)" opacity=".6"/>
+        <path d="M0 180 35 148l50 24 38-33 41 29 55-40 48 39 42-27 51 25z" fill="url(#ridgeNear)" opacity=".55"/>
+        <g stroke="#c59b62" stroke-width="1.2" fill="none" opacity=".55"><path d="M252 42c14-13 32-10 45 2"/><path d="M260 47c12-8 24-6 35 1"/><path d="M268 38l-3-7 8 5 5-7 3 9"/></g>
+        <g fill="#b58a55" opacity=".42"><path d="M86 54l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><circle cx="116" cy="43" r="1.6"/><circle cx="130" cy="53" r="1.2"/></g>
+      </svg>
+      <div class="hero-art-label"><span>荒野 · 猎人公会</span><small>HRFT CUSTOM ATELIER</small></div>
+    </div>
+  </section>
+
   <nav class="tabs" aria-label="定制类别">
-    <button class="tab active" data-tab="charm" type="button"><span class="tab-icon">石</span>护石定制<small>随机护石 · 稀有度５至８</small></button>
-    <button class="tab" data-tab="weapon" type="button"><span class="tab-icon">刃</span>巨戟龙武器定制<small>十四种武器 · 激化与复原强化</small></button>
+    <button class="tab" data-tab="templates" type="button"><span class="tab-icon tint-green"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 8.5 8 4.5 8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="tab-copy"><strong>成品套餐</strong><small>精选模板 · 一键配齐</small></span></button>
+    <button class="tab active" data-tab="charm" type="button"><span class="tab-icon tint-orange"><svg viewBox="0 0 24 24"><path d="m12 3 7 5-2.3 9h-9.4L5 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m5 8 7 3 7-3M12 11v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tab-copy"><strong>护石定制</strong><small>随机护石 · 自由搭配</small></span></button>
+    <button class="tab" data-tab="weapon" type="button"><span class="tab-icon tint-blue"><svg viewBox="0 0 24 24"><path d="M19.5 4.5 9 15l-2 4 4-2L21.5 6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m14 7 3 3M5.5 15.5l3 3M4 20l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tab-copy"><strong>巨戟龙武器</strong><small>十四种 · 自由定制</small></span></button>
   </nav>
 
-  <!-- 护石 -->
-  <section id="pane-charm" class="pane active">
-    <div class="pane-head">
-      <div><span class="eyebrow">护石工坊</span><h2>定制一颗合法的随机护石</h2></div>
-      <p>按稀有度模板与技能池实时判定。同一护石不能重复选择相同技能，第三个技能位可留空。</p>
-    </div>
-    <div class="builder-grid">
-      <div class="card form-card">
-        <div class="form-row two">
-          <label class="field"><span>护石稀有度</span><select id="charmRarity"></select></label>
-          <label class="field"><span>护石孔位</span><select id="charmSlot"></select></label>
-        </div>
-        <div class="divider"><span>三个技能位</span></div>
-        <div id="charmSkills"></div>
-        <p class="hint">提示：技能名称按中文排序；选择技能后再选择该技能可出现的等级。</p>
+  <!-- 成品套餐 -->
+  <section id="pane-templates" class="pane active">
+    <div class="pane-head"><div><span class="eyebrow">CURATED LOADOUTS</span><h2>成品套餐与模板</h2></div><p>每一份护石、武器都经过当前规则重新校验。选套餐一次配齐，也可以只挑一颗毕业护石或一把成品武器。</p></div>
+    <div class="tpl-toolbar">
+      <div class="segmented" id="tplFilters" role="tablist" aria-label="模板类型">
+        <button class="seg-btn active" data-kind="package" type="button">成品套餐<span data-count="package"></span></button>
+        <button class="seg-btn" data-kind="charm" type="button">毕业护石<span data-count="charm"></span></button>
+        <button class="seg-btn" data-kind="weapon" type="button">成品武器<span data-count="weapon"></span></button>
+        <button class="seg-btn" data-kind="all" type="button">全部<span data-count="all"></span></button>
       </div>
-      <aside class="card result-card">
-        <span class="eyebrow">实时校验</span>
+      <label class="tpl-search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="templateSearch" type="search" placeholder="搜索套餐、武器、技能…" autocomplete="off"><button id="templateSearchClear" type="button" aria-label="清除搜索">×</button></label>
+    </div>
+    <div id="templateInfo" class="tpl-info"></div>
+    <div id="templateGrid" class="template-grid"></div>
+  </section>
+
+  <!-- 护石 -->
+  <section id="pane-charm" class="pane">
+    <div class="pane-head"><div><span class="eyebrow">CHARM ATELIER</span><h2>定制一颗合法随机护石</h2></div><p>按稀有度模板与技能池实时判定；同技能不可重复，第三技能位可留空。</p></div>
+    <div class="studio-grid">
+      <div class="panel form-panel">
+        <div class="panel-cap"><span><i></i>配置参数</span><small>选择后即时校验</small></div>
+        <div class="form-row two"><label class="field"><span>护石稀有度</span><select id="charmRarity"></select></label><label class="field"><span>护石孔位</span><select id="charmSlot"></select></label></div>
+        <div class="divider"><span>三个技能位</span><em>点开下拉即可搜索技能</em></div>
+        <div id="charmSkills"></div>
+        <p class="hint">提示：技能按中文名称排序，可直接搜索“看破”“攻击”“体术”等关键词；选定技能后只会出现该技能的合法等级。</p>
+      </div>
+      <aside class="panel result-card">
+        <div class="result-top"><span class="eyebrow">实时判定</span><span class="seal">公会检定</span></div>
         <div id="charmVerdict" class="verdict"></div>
-        <div class="summary-label">护石说明</div>
-        <div id="charmSummary" class="summary"></div>
+        <div class="summary-label">护石说明</div><div id="charmSummary" class="summary"></div>
         <button id="charmAdd" class="btn primary wide" type="button">加入定制清单</button>
-        <p class="assert-note">加入后可继续选择武器或更多护石，最后统一生成一个 HRFT 取件码发给客服。本页面不会直接修改游戏或存档。</p>
+        <p class="assert-note">加入后可继续挑选更多护石或武器，最后统一生成一个 HRFT 取件码。本页不会直接修改游戏或存档。</p>
       </aside>
     </div>
   </section>
 
   <!-- 巨戟龙武器 -->
   <section id="pane-weapon" class="pane">
-    <div class="pane-head">
-      <div><span class="eyebrow">巨戟工坊</span><h2>定制一把巨戟龙武器</h2></div>
-      <p>选择武器种类、激化方向、属性、技能对、三个基底与五条复原词条，规则不通过时无法加入清单。</p>
-    </div>
-    <div class="builder-grid">
-      <div class="card form-card">
-        <div class="form-row three">
-          <label class="field"><span>武器种类</span><select id="wType"></select></label>
-          <label class="field"><span>激化方向</span><select id="wFocus"></select></label>
-          <label class="field"><span>武器属性</span><select id="wElem"></select></label>
-        </div>
-        <div class="divider"><span>技能对</span></div>
-        <div class="form-row two">
-          <label class="field"><span>系列技能</span><select id="wSeries"></select></label>
-          <label class="field"><span>组合技能</span><select id="wGroup"></select></label>
-        </div>
-        <div class="divider"><span>生产基底（三段）</span></div>
+    <div class="pane-head"><div><span class="eyebrow">GOGMAPOCALYPSE WEAPONRY</span><h2>定制一把巨戟龙武器</h2></div><p>武器种类、激化方向、属性、技能对、三个基底与五条复原词条，全部通过当前游戏规则才可加入清单。</p></div>
+    <div class="studio-grid">
+      <div class="panel form-panel">
+        <div class="panel-cap"><span><i></i>武器参数</span><small>十四种武器 · 巨戟龙强化</small></div>
+        <div class="form-row three"><label class="field"><span>武器种类</span><select id="wType"></select></label><label class="field"><span>激化方向</span><select id="wFocus"></select></label><label class="field"><span>武器属性</span><select id="wElem"></select></label></div>
+        <div class="divider"><span>技能对</span><em>系列技能与组合技能联动</em></div>
+        <div class="form-row two"><label class="field"><span>系列技能</span><select id="wSeries"></select></label><label class="field"><span>组合技能</span><select id="wGroup"></select></label></div>
+        <div class="divider"><span>生产基底</span><em>三段基底：攻击／会心／属性</em></div>
         <div class="form-row three" id="wBases"></div>
-        <div class="divider"><span>复原强化词条（五条）</span></div>
+        <div class="divider"><span>复原强化词条</span><em>五条均需选择</em></div>
         <div class="rolls" id="wRolls"></div>
-        <p class="hint">规则：同类上限为攻击５、会心３、属性４、锋利度／装填２；同种词条最多两条；同类强化ＥＸ最多两条；弓不能选择锋利度／装填强化ＥＸ；无属性武器不能选择属性类词条。</p>
+        <div class="rule-note"><span>规则</span><p>同类上限：攻击５ · 会心３ · 属性４ · 锋利度／装填２；同种词条最多两条；同类强化ＥＸ最多两条；弓不可选锋利度／装填强化ＥＸ；无属性武器不可选属性强化。</p></div>
       </div>
-      <aside class="card result-card">
-        <span class="eyebrow">实时校验</span>
+      <aside class="panel result-card">
+        <div class="result-top"><span class="eyebrow">实时判定</span><span class="seal">公会检定</span></div>
         <div id="weaponVerdict" class="verdict"></div>
-        <div class="summary-label">武器说明</div>
-        <div id="weaponSummary" class="summary"></div>
+        <div class="summary-label">武器说明</div><div id="weaponSummary" class="summary"></div>
         <button id="weaponAdd" class="btn primary wide" type="button">加入定制清单</button>
-        <p class="assert-note">「不指定（按攻击激化写入）」会在客服生成存档时按攻击激化处理；如需指定其他激化，请直接选择对应方向。</p>
+        <p class="assert-note">「不指定（按攻击激化写入）」在客服生成存档时按攻击激化处理；弩炮订单会自动携带正确的默认零件。</p>
       </aside>
     </div>
   </section>
 
-  <!-- 清单 -->
-  <section class="card list-card">
-    <div class="list-head">
-      <div><span class="eyebrow">一次发送，统一取件</span><h2>定制清单 <em id="listCount">0</em></h2></div>
-      <div class="list-actions"><button id="clearList" class="btn ghost" type="button">清空清单</button><button id="genPickup" class="btn primary" type="button">生成取件码</button></div>
-    </div>
+  <!-- 委托清单 -->
+  <section class="panel list-card">
+    <div class="list-head"><div class="list-title"><span class="cart-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><span class="eyebrow">ONE PICKUP CODE</span><h2>委托清单 <em id="listCount">0</em></h2></div></div><div class="list-actions"><button id="clearList" class="btn ghost" type="button">清空</button><button id="genPickup" class="btn primary" type="button">生成取件码</button></div></div>
     <div id="listItems" class="list-items"></div>
-    <div id="pickupBox" class="pickup-box" hidden>
-      <div class="pickup-info">
-        <span>HRFT 取件码</span>
-        <strong id="pickupCode">—</strong>
-        <p id="pickupHint">把上面的取件码发给客服即可，每次生成都会不同。</p>
-      </div>
-      <button id="copyPickup" class="btn soft" type="button">复制取件码</button>
-    </div>
+    <div id="pickupBox" class="pickup-box" hidden><div class="pickup-info"><span>HRFT 取件码</span><strong id="pickupCode">—</strong><p id="pickupHint">把上面的取件码发给客服即可，每次生成都会不同。</p></div><button id="copyPickup" class="btn soft" type="button">复制取件码</button></div>
     <div id="pickupError" class="pickup-error" hidden></div>
   </section>
-  <footer>HRFT · 荒野定制码 · 数值与游戏内一致 · 定制码由客服生成存档</footer>
-</main>
+  <footer><span class="foot-brand">HRFT</span> 荒野定制工坊 <i>·</i> 当前游戏规则实时校验 <i>·</i> 取件码由客服处理</footer>
+</div>
 <div id="toast" class="toast" role="status"></div>
 <script>
 /* 离线的规则与游戏映射数据；由实测参数表整理 */
@@ -358,7 +565,1043 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
 
 </script>
 <script>
-/* HRFT 页面交互：下拉选择、实时校验、定制清单与云端取件码。所有界面文案为中文。 */
+window.HRFT_TEMPLATES = {
+  "version": 1,
+  "updated": "2026-12-20",
+  "charms": [
+    {
+      "id": "charm-combo",
+      "kind": "charm",
+      "title": "连击攻击护石",
+      "group": "通用输出",
+      "tint": "orange",
+      "desc": "攻击２、看破１与连击１的组合，物理武器通用的稳定输出护石。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1,
+          "lv": 2
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        },
+        {
+          "u": 565867136,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-weak",
+      "kind": "charm",
+      "title": "弱点看破护石",
+      "group": "会心输出",
+      "tint": "blue",
+      "desc": "看破２、攻击１、弱点特效１，围绕弱点会心打造的经典输出组合。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2198477824,
+          "lv": 2
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 3897396832,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-challenger",
+      "kind": "charm",
+      "title": "挑战看破护石",
+      "group": "会心输出",
+      "tint": "indigo",
+      "desc": "看破２、攻击１、挑战者１，怪物发怒后收益进一步提升。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2198477824,
+          "lv": 2
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 1865909632,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-critboost",
+      "kind": "charm",
+      "title": "超会心攻击护石",
+      "group": "会心输出",
+      "tint": "blue",
+      "desc": "超会心１、攻击１、看破１，三枚核心输出技能集于一颗护石。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2687203840,
+          "lv": 1
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-elem-combo",
+      "kind": "charm",
+      "title": "属性会心连击护石",
+      "group": "属性特化",
+      "tint": "teal",
+      "desc": "会心击【属性】２、看破１、连击１，适合多段属性武器。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 313598432,
+          "lv": 2
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        },
+        {
+          "u": 565867136,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-elem-critboost",
+      "kind": "charm",
+      "title": "属性超会心护石",
+      "group": "属性特化",
+      "tint": "teal",
+      "desc": "超会心１、会心击【属性】１、攻击１，兼顾物理会心与属性会心。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2687203840,
+          "lv": 1
+        },
+        {
+          "u": 313598432,
+          "lv": 1
+        },
+        {
+          "u": 1,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-elem-weak",
+      "kind": "charm",
+      "title": "属性弱点护石",
+      "group": "属性特化",
+      "tint": "cyan",
+      "desc": "会心击【属性】２、看破１、弱点特效１，专打属性弱点。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 313598432,
+          "lv": 2
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        },
+        {
+          "u": 3897396832,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-craft",
+      "kind": "charm",
+      "title": "匠艺挑战护石",
+      "group": "锋利度",
+      "tint": "purple",
+      "desc": "匠２、看破１、挑战者１，延长斩味同时补足会心与攻击。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1160639488,
+          "lv": 2
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        },
+        {
+          "u": 1865909632,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-razor",
+      "kind": "charm",
+      "title": "利刃匠护石",
+      "group": "锋利度",
+      "tint": "purple",
+      "desc": "利刃２、匠１、弱点特效１，降低斩味消耗并提升弱点输出。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1050520384,
+          "lv": 2
+        },
+        {
+          "u": 1160639488,
+          "lv": 1
+        },
+        {
+          "u": 3897396832,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-draw",
+      "kind": "charm",
+      "title": "拔刀力巧击护石",
+      "group": "拔刀流",
+      "tint": "orange",
+      "desc": "拔刀术【力】２、攻击１、巧击１，适合以拔刀攻击起手的玩法。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2348621440,
+          "lv": 2
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 1174975744,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-draw-weak",
+      "kind": "charm",
+      "title": "拔刀弱点护石",
+      "group": "拔刀流",
+      "tint": "orange",
+      "desc": "拔刀术【力】２、攻击１、弱点特效１，拔刀命中弱点时伤害可观。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2348621440,
+          "lv": 2
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 3897396832,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-artillery-fury",
+      "kind": "charm",
+      "title": "炮术怨恨护石",
+      "group": "炮术弹装",
+      "tint": "pink",
+      "desc": "炮术３、怨恨１、纳刀术１，偏向炮击输出的铳枪／盾斧模板。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 3698203200,
+          "lv": 3
+        },
+        {
+          "u": 1359821952,
+          "lv": 1
+        },
+        {
+          "u": 3221566016,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-artillery-ear",
+      "kind": "charm",
+      "title": "炮术耳塞护石",
+      "group": "炮术弹装",
+      "tint": "pink",
+      "desc": "炮术３、耳塞１、纳刀术１，炮击与舒适度兼顾。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 3698203200,
+          "lv": 3
+        },
+        {
+          "u": 192746944,
+          "lv": 1
+        },
+        {
+          "u": 3221566016,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-load-guard",
+      "kind": "charm",
+      "title": "装填格挡护石",
+      "group": "炮术弹装",
+      "tint": "red",
+      "desc": "炮弹装填２、格挡性能１、连击１，适合需要防反与装填的流派。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 802725120,
+          "lv": 2
+        },
+        {
+          "u": 3987323168,
+          "lv": 1
+        },
+        {
+          "u": 565867136,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-rapid",
+      "kind": "charm",
+      "title": "速射体术护石",
+      "group": "远程耐力",
+      "tint": "blue",
+      "desc": "速射强化１、体术３、跑者１，轻弩速射与耐力管理兼顾。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2787387520,
+          "lv": 1
+        },
+        {
+          "u": 2605575552,
+          "lv": 3
+        },
+        {
+          "u": 3612381120,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-stamina",
+      "kind": "charm",
+      "title": "体术跑者护石",
+      "group": "远程耐力",
+      "tint": "green",
+      "desc": "看破３、体术３、跑者１，弓的耐力循环与基础会心兼顾。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2198477824,
+          "lv": 3
+        },
+        {
+          "u": 2605575552,
+          "lv": 3
+        },
+        {
+          "u": 3612381120,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-stun",
+      "kind": "charm",
+      "title": "击晕连击护石",
+      "group": "打击辅助",
+      "tint": "yellow",
+      "desc": "攻击２、击晕术１、连击１，适合大锤等打击武器。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1,
+          "lv": 2
+        },
+        {
+          "u": 3401560000,
+          "lv": 1
+        },
+        {
+          "u": 565867136,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-earplug",
+      "kind": "charm",
+      "title": "攻击耳塞护石",
+      "group": "舒适通用",
+      "tint": "green",
+      "desc": "攻击３、耳塞１、纳刀术１，高攻击同时减少吼叫干扰。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1,
+          "lv": 3
+        },
+        {
+          "u": 192746944,
+          "lv": 1
+        },
+        {
+          "u": 3221566016,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-evade",
+      "kind": "charm",
+      "title": "回距看破护石",
+      "group": "舒适通用",
+      "tint": "mint",
+      "desc": "看破２、攻击１、回避距离提升１，走位更从容的输出护石。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 2198477824,
+          "lv": 2
+        },
+        {
+          "u": 1,
+          "lv": 1
+        },
+        {
+          "u": 673822976,
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "charm-focus",
+      "kind": "charm",
+      "title": "集中火力护石",
+      "group": "蓄力特化",
+      "tint": "orange",
+      "desc": "集中２、看破１、火场怪力２，面向需要蓄力的武器模板。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 4011633248,
+          "lv": 2
+        },
+        {
+          "u": 2198477824,
+          "lv": 1
+        },
+        {
+          "u": 422666624,
+          "lv": 2
+        }
+      ]
+    },
+    {
+      "id": "charm-guard",
+      "kind": "charm",
+      "title": "格挡挑战护石",
+      "group": "炮术弹装",
+      "tint": "red",
+      "desc": "攻击２、格挡强化１、挑战者１，适合需要格挡的武器。",
+      "rarity": 8,
+      "slot": "1001",
+      "picks": [
+        {
+          "u": 1,
+          "lv": 2
+        },
+        {
+          "u": 2620853120,
+          "lv": 1
+        },
+        {
+          "u": 1865909632,
+          "lv": 1
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "id": "weapon-gs",
+      "kind": "weapon",
+      "title": "冰刃大剑",
+      "subtitle": "霜刃 · 会心激化",
+      "group": "大剑",
+      "tint": "blue",
+      "desc": "三段攻击基底，复原强化以会心与攻击为主，搭配黑蚀龙之力＋霸主之魂。",
+      "wt": "GS",
+      "focus": "F",
+      "elem": "IC",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-ls",
+      "kind": "weapon",
+      "title": "赤焰太刀",
+      "subtitle": "赤焰 · 攻击激化",
+      "group": "太刀",
+      "tint": "orange",
+      "desc": "攻击激化的火属性太刀成品模板，技能对为黑蚀龙之力＋霸主之魂。",
+      "wt": "LS",
+      "focus": "A",
+      "elem": "FI",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-ss",
+      "kind": "weapon",
+      "title": "雷光片手",
+      "subtitle": "雷光 · 属性激化",
+      "group": "单手剑",
+      "tint": "yellow",
+      "desc": "雷属性激化片手剑，属性基底路线，适合作为属性配装起点。",
+      "wt": "SS",
+      "focus": "E",
+      "elem": "TH",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-db",
+      "kind": "weapon",
+      "title": "霜刃双剑",
+      "subtitle": "霜刃 · 属性激化",
+      "group": "双剑",
+      "tint": "teal",
+      "desc": "冰属性激化双剑，配合属性会心护石可组成多段属性输出套装。",
+      "wt": "DB",
+      "focus": "E",
+      "elem": "IC",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-hm",
+      "kind": "weapon",
+      "title": "雷光重锤",
+      "subtitle": "雷光 · 会心激化",
+      "group": "大锤",
+      "tint": "indigo",
+      "desc": "雷属性会心激化大锤，搭配击晕连击护石组成打击向套餐。",
+      "wt": "HM",
+      "focus": "F",
+      "elem": "TH",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-hh",
+      "kind": "weapon",
+      "title": "赤焰狩猎笛",
+      "subtitle": "赤焰 · 攻击激化",
+      "group": "狩猎笛",
+      "tint": "orange",
+      "desc": "火属性攻击激化狩猎笛，输出与旋律辅助兼备的成品模板。",
+      "wt": "HH",
+      "focus": "A",
+      "elem": "FI",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-la",
+      "kind": "weapon",
+      "title": "黑龙长枪",
+      "subtitle": "黑龙 · 攻击激化",
+      "group": "长枪",
+      "tint": "purple",
+      "desc": "龙属性攻击激化长枪，偏稳健输出的成品配置。",
+      "wt": "LA",
+      "focus": "A",
+      "elem": "DR",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-gl",
+      "kind": "weapon",
+      "title": "赤焰铳枪",
+      "subtitle": "赤焰 · 属性激化",
+      "group": "铳枪",
+      "tint": "pink",
+      "desc": "火属性激化铳枪模板，可搭配炮术耳塞护石使用。",
+      "wt": "GL",
+      "focus": "E",
+      "elem": "FI",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-sa",
+      "kind": "weapon",
+      "title": "龙息斩斧",
+      "subtitle": "龙息 · 属性激化",
+      "group": "斩斧",
+      "tint": "purple",
+      "desc": "龙属性激化斩斧，属性基底路线，适合斩斧属性觉醒玩法。",
+      "wt": "SA",
+      "focus": "E",
+      "elem": "DR",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-cb",
+      "kind": "weapon",
+      "title": "雷霆盾斧",
+      "subtitle": "雷霆 · 属性激化",
+      "group": "盾斧",
+      "tint": "yellow",
+      "desc": "雷属性激化盾斧，搭配装填格挡护石可组成剑斧兼顾的模板。",
+      "wt": "CB",
+      "focus": "E",
+      "elem": "TH",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-ig",
+      "kind": "weapon",
+      "title": "霜翼操虫棍",
+      "subtitle": "霜翼 · 会心激化",
+      "group": "操虫棍",
+      "tint": "teal",
+      "desc": "冰属性会心激化操虫棍，搭配属性超会心护石使用。",
+      "wt": "IG",
+      "focus": "F",
+      "elem": "IC",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-bw",
+      "kind": "weapon",
+      "title": "赤焰长弓",
+      "subtitle": "赤焰 · 属性激化",
+      "group": "弓",
+      "tint": "orange",
+      "desc": "火属性激化弓，与体术跑者护石搭配，构成远程耐力套餐。",
+      "wt": "BW",
+      "focus": "E",
+      "elem": "FI",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-lb",
+      "kind": "weapon",
+      "title": "雷霆轻弩",
+      "subtitle": "雷霆 · 会心激化",
+      "group": "轻弩",
+      "tint": "indigo",
+      "desc": "雷属性会心激化轻弩，订单自动带合法默认弩炮零件，可放心自定义。",
+      "wt": "LB",
+      "focus": "F",
+      "elem": "TH",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "weapon-hb",
+      "kind": "weapon",
+      "title": "赤焰重弩",
+      "subtitle": "赤焰 · 攻击激化",
+      "group": "重弩",
+      "tint": "red",
+      "desc": "火属性攻击激化重弩，自动带正确默认弩炮自定义零件，避免进自定义界面崩溃。",
+      "wt": "HB",
+      "focus": "A",
+      "elem": "FI",
+      "pair": 181,
+      "bases": [
+        1,
+        1,
+        1
+      ],
+      "affixes": [
+        17,
+        13,
+        13,
+        16,
+        16
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-gs",
+      "kind": "package",
+      "title": "套餐 · 大剑冰刃拔刀",
+      "tint": "blue",
+      "desc": "冰属性会心大剑搭配拔刀力·巧击护石，拔刀起手与爆发兼顾。",
+      "weaponId": "weapon-gs",
+      "charmId": "charm-draw",
+      "weaponTitle": "冰刃大剑",
+      "charmTitle": "拔刀力巧击护石",
+      "summary": "霜刃 · 会心激化 ＋ 拔刀力巧击护石"
+    },
+    {
+      "id": "pkg-ls",
+      "kind": "package",
+      "title": "套餐 · 太刀赤焰会心",
+      "tint": "orange",
+      "desc": "火属性攻击太刀搭配超会心攻击护石，三大核心会心技能一次配齐。",
+      "weaponId": "weapon-ls",
+      "charmId": "charm-critboost",
+      "weaponTitle": "赤焰太刀",
+      "charmTitle": "超会心攻击护石",
+      "summary": "赤焰 · 攻击激化 ＋ 超会心攻击护石"
+    },
+    {
+      "id": "pkg-ss",
+      "kind": "package",
+      "title": "套餐 · 片手雷光属性",
+      "tint": "yellow",
+      "desc": "雷属性片手剑搭配属性超会心护石，物理与属性会心同时强化。",
+      "weaponId": "weapon-ss",
+      "charmId": "charm-elem-critboost",
+      "weaponTitle": "雷光片手",
+      "charmTitle": "属性超会心护石",
+      "summary": "雷光 · 属性激化 ＋ 属性超会心护石"
+    },
+    {
+      "id": "pkg-db",
+      "kind": "package",
+      "title": "套餐 · 双剑霜刃属性",
+      "tint": "teal",
+      "desc": "冰属性双剑搭配属性会心连击护石，为多段命中提供稳定属性收益。",
+      "weaponId": "weapon-db",
+      "charmId": "charm-elem-combo",
+      "weaponTitle": "霜刃双剑",
+      "charmTitle": "属性会心连击护石",
+      "summary": "霜刃 · 属性激化 ＋ 属性会心连击护石"
+    },
+    {
+      "id": "pkg-hm",
+      "kind": "package",
+      "title": "套餐 · 大锤雷光击晕",
+      "tint": "indigo",
+      "desc": "雷属性会心大锤搭配击晕连击护石，输出与控场兼顾。",
+      "weaponId": "weapon-hm",
+      "charmId": "charm-stun",
+      "weaponTitle": "雷光重锤",
+      "charmTitle": "击晕连击护石",
+      "summary": "雷光 · 会心激化 ＋ 击晕连击护石"
+    },
+    {
+      "id": "pkg-hh",
+      "kind": "package",
+      "title": "套餐 · 狩猎笛赤焰耳塞",
+      "tint": "orange",
+      "desc": "火属性攻击狩猎笛搭配攻击耳塞护石，高攻且减少吼叫干扰。",
+      "weaponId": "weapon-hh",
+      "charmId": "charm-earplug",
+      "weaponTitle": "赤焰狩猎笛",
+      "charmTitle": "攻击耳塞护石",
+      "summary": "赤焰 · 攻击激化 ＋ 攻击耳塞护石"
+    },
+    {
+      "id": "pkg-la",
+      "kind": "package",
+      "title": "套餐 · 长枪黑龙格挡",
+      "tint": "purple",
+      "desc": "龙属性攻击长枪搭配格挡强化护石，稳健防守反击。",
+      "weaponId": "weapon-la",
+      "charmId": "charm-guard",
+      "weaponTitle": "黑龙长枪",
+      "charmTitle": "格挡挑战护石",
+      "summary": "黑龙 · 攻击激化 ＋ 格挡挑战护石"
+    },
+    {
+      "id": "pkg-gl",
+      "kind": "package",
+      "title": "套餐 · 铳枪赤焰炮术",
+      "tint": "pink",
+      "desc": "火属性铳枪搭配炮术耳塞护石，炮击与舒适度兼顾。",
+      "weaponId": "weapon-gl",
+      "charmId": "charm-artillery-ear",
+      "weaponTitle": "赤焰铳枪",
+      "charmTitle": "炮术耳塞护石",
+      "summary": "赤焰 · 属性激化 ＋ 炮术耳塞护石"
+    },
+    {
+      "id": "pkg-sa",
+      "kind": "package",
+      "title": "套餐 · 斩斧龙息锋利",
+      "tint": "purple",
+      "desc": "龙属性斩斧搭配利刃匠护石，延长斩味并补充弱点会心。",
+      "weaponId": "weapon-sa",
+      "charmId": "charm-razor",
+      "weaponTitle": "龙息斩斧",
+      "charmTitle": "利刃匠护石",
+      "summary": "龙息 · 属性激化 ＋ 利刃匠护石"
+    },
+    {
+      "id": "pkg-cb",
+      "kind": "package",
+      "title": "套餐 · 盾斧雷霆装填",
+      "tint": "yellow",
+      "desc": "雷属性盾斧搭配装填格挡护石，剑斧形态切换更从容。",
+      "weaponId": "weapon-cb",
+      "charmId": "charm-load-guard",
+      "weaponTitle": "雷霆盾斧",
+      "charmTitle": "装填格挡护石",
+      "summary": "雷霆 · 属性激化 ＋ 装填格挡护石"
+    },
+    {
+      "id": "pkg-ig",
+      "kind": "package",
+      "title": "套餐 · 操虫棍霜翼属性",
+      "tint": "teal",
+      "desc": "冰属性会心操虫棍搭配属性超会心护石，虫棍属性输出模板。",
+      "weaponId": "weapon-ig",
+      "charmId": "charm-elem-critboost",
+      "weaponTitle": "霜翼操虫棍",
+      "charmTitle": "属性超会心护石",
+      "summary": "霜翼 · 会心激化 ＋ 属性超会心护石"
+    },
+    {
+      "id": "pkg-bw",
+      "kind": "package",
+      "title": "套餐 · 弓赤焰耐力",
+      "tint": "green",
+      "desc": "火属性弓搭配体术跑者护石，移动射击的耐力循环更顺畅。",
+      "weaponId": "weapon-bw",
+      "charmId": "charm-stamina",
+      "weaponTitle": "赤焰长弓",
+      "charmTitle": "体术跑者护石",
+      "summary": "赤焰 · 属性激化 ＋ 体术跑者护石"
+    },
+    {
+      "id": "pkg-lb",
+      "kind": "package",
+      "title": "套餐 · 轻弩雷霆速射",
+      "tint": "indigo",
+      "desc": "雷属性轻弩搭配速射体术护石，适合速射与耐力管理。",
+      "weaponId": "weapon-lb",
+      "charmId": "charm-rapid",
+      "weaponTitle": "雷霆轻弩",
+      "charmTitle": "速射体术护石",
+      "summary": "雷霆 · 会心激化 ＋ 速射体术护石"
+    },
+    {
+      "id": "pkg-hb",
+      "kind": "package",
+      "title": "套餐 · 重弩赤焰挑战",
+      "tint": "red",
+      "desc": "火属性重弩搭配挑战看破护石，怪物发怒后火力进一步提升。",
+      "weaponId": "weapon-hb",
+      "charmId": "charm-challenger",
+      "weaponTitle": "赤焰重弩",
+      "charmTitle": "挑战看破护石",
+      "summary": "赤焰 · 攻击激化 ＋ 挑战看破护石"
+    }
+  ]
+};
+
+</script>
+<script>
+/* HRFT 荒野定制工坊 · 新版前端
+   1) 所有选择框升级为可输入关键词的搜索选择器；2) 实时规则校验；3) HRFT 取件码。 */
 (function () {
   'use strict';
   const C = window.MHWCore;
@@ -368,10 +1611,126 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   const items = [];
   let currentCharm = null, currentWeapon = null;
 
+  // ============================================================ 关键词搜索选择器
+  const widgets = new WeakMap();
+  const allWidgets = [];
+  function syncWidget(sel) { const w = widgets.get(sel); if (w) w.sync(); }
   function options(select, arr) {
     select.innerHTML = '';
-    arr.forEach(([value, label]) => { const o = document.createElement('option'); o.value = String(value); o.textContent = label; select.appendChild(o); });
+    arr.forEach(row => {
+      const [value, label, tag] = row;
+      const o = document.createElement('option'); o.value = String(value); o.textContent = label; if (tag) o.dataset.tag = tag; select.appendChild(o);
+    });
+    syncWidget(select);
   }
+  function closeAllWidgets(except) { allWidgets.forEach(w => { if (w !== except && !w.pop.hidden) w.close(false); }); }
+
+  class SearchSelect {
+    constructor(sel) {
+      this.sel = sel; this.idx = 0; this.filtered = [];
+      const wrap = el('div', 'search-select');
+      sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+      sel.classList.add('native-enhanced'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+      this.wrap = wrap;
+
+      const btn = el('button', 'search-trigger'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+      this.valueEl = el('span', 'search-value'); this.chev = el('span', 'search-chevron');
+      btn.append(this.valueEl, this.chev); wrap.appendChild(btn); this.btn = btn;
+
+      const pop = el('div', 'search-pop'); pop.hidden = true;
+      const head = el('div', 'search-head');
+      const icon = el('span', 'search-icon'); icon.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.7"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/></svg>';
+      this.input = el('input', 'search-input'); this.input.type = 'text'; this.input.placeholder = '输入关键词搜索…'; this.input.autocomplete = 'off'; this.input.spellcheck = false; this.input.setAttribute('aria-label', '搜索选项');
+      this.clearBtn = el('button', 'search-clear', '×'); this.clearBtn.type = 'button'; this.clearBtn.setAttribute('aria-label', '清除搜索'); this.clearBtn.tabIndex = -1;
+      head.append(icon, this.input, this.clearBtn); pop.appendChild(head);
+      this.list = el('div', 'search-list'); this.list.setAttribute('role', 'listbox'); pop.appendChild(this.list);
+      this.foot = el('div', 'search-foot');
+      this.footCount = el('span', '', ''); const keys = el('span'); keys.innerHTML = '<kbd>↑</kbd> <kbd>↓</kbd> 选择　<kbd>Enter</kbd> 确认'; this.foot.append(this.footCount, keys);
+      pop.appendChild(this.foot); wrap.appendChild(pop); this.pop = pop;
+
+      btn.addEventListener('click', () => { if (this.pop.hidden) this.open(); else this.close(true); });
+      btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (this.pop.hidden) this.open(); } else if (e.key === 'Escape') this.close(true); });
+      this.input.addEventListener('input', () => this.filter(this.input.value, true));
+      this.clearBtn.addEventListener('click', () => { this.input.value = ''; this.filter('', true); this.input.focus(); });
+      this.input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.move(1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.move(-1); }
+        else if (e.key === 'Enter') { e.preventDefault(); const opt = this.filtered[this.idx]; if (opt) this.choose(opt.value); }
+        else if (e.key === 'Escape') { e.preventDefault(); this.close(true); }
+        else if (e.key === 'Tab') this.close(false);
+      });
+      this.list.addEventListener('mousemove', e => { const row = e.target.closest('.search-option'); if (!row) return; const i = Number(row.dataset.index); if (i !== this.idx) { this.idx = i; this.paintActive(); } });
+      this.list.addEventListener('click', e => { const row = e.target.closest('.search-option'); if (row) this.choose(this.filtered[Number(row.dataset.index)].value); });
+
+      widgets.set(sel, this); allWidgets.push(this); this.sync();
+    }
+    entries() { return Array.from(this.sel.options).map(o => ({ value: o.value, label: o.textContent, tag: o.dataset.tag || '' })); }
+    sync() {
+      const o = this.sel.options[this.sel.selectedIndex];
+      this.valueEl.textContent = o ? o.textContent : '请选择';
+      this.valueEl.classList.toggle('placeholder', !o);
+      this.btn.setAttribute('aria-label', '当前选择：' + (o ? o.textContent : '未选择') + '，点击可搜索');
+      if (!this.pop.hidden) this.filter(this.input.value, false);
+    }
+    open() {
+      closeAllWidgets(this); this.pop.hidden = false; this.wrap.classList.add('open'); this.btn.setAttribute('aria-expanded', 'true');
+      this.input.value = ''; this.filter('', true);
+      // 下方空间不足时向上弹出（移动端底部词条尤其需要）
+      const r = this.wrap.getBoundingClientRect(); const need = this.pop.offsetHeight || 300;
+      const below = window.innerHeight - r.bottom; const above = r.top;
+      this.wrap.classList.toggle('up', below < need + 10 && above > below);
+      setTimeout(() => { try { this.input.focus({ preventScroll: true }); } catch (e) { this.input.focus(); } }, 0);
+    }
+    close(focusTrigger) {
+      if (this.pop.hidden) return; this.pop.hidden = true; this.wrap.classList.remove('open', 'up'); this.btn.setAttribute('aria-expanded', 'false');
+      if (focusTrigger) this.btn.focus({ preventScroll: true });
+    }
+    filter(query, resetActive) {
+      const term = String(query || '').trim().toLocaleLowerCase();
+      const all = this.entries();
+      this.filtered = term ? all.filter(x => (x.label + ' ' + x.tag).toLocaleLowerCase().includes(term)) : all.slice();
+      if (resetActive) {
+        const selected = this.filtered.findIndex(x => x.value === this.sel.value);
+        this.idx = selected >= 0 ? selected : 0;
+      } else if (this.idx >= this.filtered.length) this.idx = Math.max(0, this.filtered.length - 1);
+      this.renderList(all.length, term);
+    }
+    renderList(total, term) {
+      this.list.innerHTML = '';
+      if (!this.filtered.length) { this.list.appendChild(el('div', 'search-empty', '没有找到匹配项，换个关键词试试')); }
+      this.filtered.forEach((x, i) => {
+        const row = el('div', 'search-option' + (i === this.idx ? ' is-active' : '') + (x.value === this.sel.value ? ' is-selected' : ''));
+        row.dataset.index = String(i); row.setAttribute('role', 'option'); row.setAttribute('aria-selected', x.value === this.sel.value ? 'true' : 'false');
+        const label = el('span', '', x.label); row.appendChild(label);
+        if (x.tag) row.appendChild(el('span', 'search-tag', x.tag));
+        this.list.appendChild(row);
+      });
+      this.footCount.textContent = term ? ('匹配 ' + this.filtered.length + ' / ' + total + ' 项') : ('共 ' + total + ' 项 · 可直接输入搜索');
+      this.paintActive();
+    }
+    paintActive() {
+      const rows = this.list.querySelectorAll('.search-option');
+      rows.forEach((row, i) => row.classList.toggle('is-active', i === this.idx));
+      // 只滚动下拉列表本身，不带动整个页面跳动。
+      const cur = rows[this.idx];
+      if (cur) {
+        const top = cur.offsetTop, bottom = top + cur.offsetHeight;
+        if (top < this.list.scrollTop) this.list.scrollTop = top;
+        else if (bottom > this.list.scrollTop + this.list.clientHeight) this.list.scrollTop = bottom - this.list.clientHeight;
+      }
+    }
+    move(step) {
+      if (!this.filtered.length) return; this.idx = (this.idx + step + this.filtered.length) % this.filtered.length; this.paintActive();
+    }
+    choose(value) {
+      const changed = this.sel.value !== value;
+      this.sel.value = value; this.renderSelectedAfterChange(); this.close(true);
+      if (changed) this.sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    renderSelectedAfterChange() { this.sync(); }
+  }
+  document.addEventListener('pointerdown', e => { allWidgets.forEach(w => { if (!w.pop.hidden && !w.wrap.contains(e.target)) w.close(false); }); });
+
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1900);
@@ -379,10 +1738,11 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   function verdict(node, ok, errs, goodText) {
     node.className = 'verdict ' + (ok ? 'ok' : 'bad');
     if (ok) node.textContent = '✓ ' + goodText;
-    else { node.textContent = '尚未通过：' + errs.join('；'); }
+    else node.textContent = '尚未通过：' + errs.join('；');
   }
+  function flashButton(btn, text) { const old = btn.dataset.label || btn.textContent; btn.dataset.label = old; btn.textContent = text; clearTimeout(btn._timer); btn._timer = setTimeout(() => { btn.textContent = old; }, 1200); }
 
-  // ------------------------------------------------------------ 护石界面
+  // ============================================================ 护石界面
   const skillPairs = Object.keys(C.SKILLS).map(u => [Number(u), C.SKILLS[u].zh]);
   const uniqueSkills = [];
   const seenName = new Set();
@@ -409,7 +1769,7 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
     const u = Number(sels[i].value); const lvSel = levels[i];
     if (!u) options(lvSel, [['0', '无']]);
     else { const arr = Array.from(levelsByU[u]).sort((a, b) => a - b).map(v => [v, v + '级']); options(lvSel, arr); }
-    if (preferred && Array.from(lvSel.options).some(o => o.value === String(preferred))) lvSel.value = String(preferred);
+    if (preferred && Array.from(lvSel.options).some(o => o.value === String(preferred))) { lvSel.value = String(preferred); syncWidget(lvSel); }
   }
   options($('#charmRarity'), [[5, '稀有度５'], [6, '稀有度６'], [7, '稀有度７'], [8, '稀有度８']]);
   $('#charmRarity').value = '8';
@@ -417,6 +1777,8 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   options($('#charmSlot'), slotOrder.map(code => [code, C.SLOT_ZH[code]]));
   $('#charmSlot').value = '1001';
   charmDefaults.forEach(([, lv], i) => updateCharmLevels(i, lv));
+  // 下拉升级为搜索选择器：112 个技能可输入关键词过滤，等级随技能联动。
+  $$('.charm-skill, .charm-level, #charmRarity, #charmSlot').forEach(sel => new SearchSelect(sel));
   $$('.charm-skill').forEach(s => s.addEventListener('change', () => { updateCharmLevels(Number(s.dataset.i)); refreshCharm(); }));
   $$('.charm-level').forEach(s => s.addEventListener('change', refreshCharm));
   $('#charmRarity').addEventListener('change', refreshCharm);
@@ -433,7 +1795,7 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
     const sumEl = $('#charmSummary'), add = $('#charmAdd'), v = $('#charmVerdict');
     if (res.ok) {
       currentCharm = res.item; sumEl.textContent = res.item.summary;
-      verdict(v, true, [], '符合随机护石规则，可以加入清单。'); add.disabled = false;
+      verdict(v, true, [], '符合随机护石规则，可以加入委托清单。'); add.disabled = false;
     } else {
       currentCharm = null; sumEl.textContent = '请调整上方选项，使技能、等级与孔位符合随机护石模板。';
       verdict(v, false, res.errs); add.disabled = true;
@@ -441,7 +1803,7 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   }
   $('#charmAdd').addEventListener('click', () => { if (currentCharm) { addItem(currentCharm); flashButton($('#charmAdd'), '✓ 已加入清单'); } });
 
-  // ------------------------------------------------------------ 武器界面
+  // ============================================================ 武器界面
   options($('#wType'), C.TYPE_ORDER.map(code => [code, C.TYPES[code].zh])); $('#wType').value = 'LS';
   const focusMap = [['N', '不指定（按攻击激化写入）'], ['A', '攻击激化'], ['F', '会心激化'], ['E', '属性激化']];
   options($('#wFocus'), focusMap); $('#wFocus').value = 'F';
@@ -452,17 +1814,24 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   function fillGroups(preferred) {
     const arr = seriesMap.get($('#wSeries').value) || [];
     options($('#wGroup'), arr.map(([g]) => [g, g]));
-    if (preferred && arr.some(([g]) => g === preferred)) $('#wGroup').value = preferred;
+    if (preferred && arr.some(([g]) => g === preferred)) { $('#wGroup').value = preferred; syncWidget($('#wGroup')); }
   }
   fillGroups();
   $('#wSeries').addEventListener('change', () => { fillGroups(); refreshWeapon(); });
   $('#wGroup').addEventListener('change', refreshWeapon);
   const basesRoot = $('#wBases'); const baseOptions = [[1, '攻击基底'], [2, '会心基底'], [3, '属性基底']];
-  for (let i = 0; i < 3; i++) { const lab = el('label', 'field'); lab.appendChild(el('span', '', ['第一基底', '第二基底', '第三基底'][i])); const sel = el('select', 'w-base'); options(sel, baseOptions); lab.appendChild(sel); basesRoot.appendChild(lab); }
+  for (let i = 0; i < 3; i++) {
+    const lab = el('label', 'field'); lab.appendChild(el('span', '', ['第一基底', '第二基底', '第三基底'][i]));
+    const sel = el('select', 'w-base'); options(sel, baseOptions); lab.appendChild(sel); basesRoot.appendChild(lab);
+  }
   const affixIds = [9, 13, 16, 10, 14, 17, 12, 15, 11];
   const defaultAffix = [16, 16, 13, 13, 9], rollsRoot = $('#wRolls');
-  for (let i = 0; i < 5; i++) { const cell = el('label', 'roll-cell'); cell.appendChild(el('span', '', '词条' + ['一', '二', '三', '四', '五'][i])); const sel = el('select', 'w-affix'); options(sel, affixIds.map(id => [id, C.BONUSES[id]])); sel.value = String(defaultAffix[i]); cell.appendChild(sel); rollsRoot.appendChild(cell); }
-  [$('#wType'), $('#wFocus'), $('#wElem')].forEach(s => s.addEventListener('change', refreshWeapon));
+  for (let i = 0; i < 5; i++) {
+    const cell = el('label', 'roll-cell'); cell.appendChild(el('span', '', '词条' + ['一', '二', '三', '四', '五'][i]));
+    const sel = el('select', 'w-affix'); options(sel, affixIds.map(id => [id, C.BONUSES[id], '第' + ['一', '二', '三', '四', '五'][i] + '条'])); sel.value = String(defaultAffix[i]); cell.appendChild(sel); rollsRoot.appendChild(cell);
+  }
+  $$('#wType, #wFocus, #wElem, #wSeries, #wGroup, .w-base, .w-affix').forEach(sel => new SearchSelect(sel));
+  $$('#wType, #wFocus, #wElem').forEach(s => s.addEventListener('change', refreshWeapon));
   $$('.w-base').forEach(s => s.addEventListener('change', refreshWeapon));
   $$('.w-affix').forEach(s => s.addEventListener('change', refreshWeapon));
 
@@ -480,7 +1849,7 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
     const sumEl = $('#weaponSummary'), add = $('#weaponAdd'), v = $('#weaponVerdict');
     if (res.ok) {
       currentWeapon = res.item; sumEl.textContent = res.item.summary;
-      verdict(v, true, [], '符合巨戟龙武器规则，可以加入清单。'); add.disabled = false;
+      verdict(v, true, [], '符合巨戟龙武器规则，可以加入委托清单。'); add.disabled = false;
     } else {
       currentWeapon = null; sumEl.textContent = '请调整上方选项，使技能对、基底、属性与五条复原词条满足游戏规则。';
       verdict(v, false, res.errs); add.disabled = true;
@@ -488,9 +1857,124 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
   }
   $('#weaponAdd').addEventListener('click', () => { if (currentWeapon) { addItem(currentWeapon); flashButton($('#weaponAdd'), '✓ 已加入清单'); } });
 
-  // ------------------------------------------------------------ 清单与取件码
-  // 发往现有 HRFT 后端 /api/save 的数据：保留旧客服工具认识的 charms / gogma 字段，
-  // 同时附带新版实时工具的完整语义字段；不使用 KCW1 作为客户交付码。
+  // ============================================================ 成品套餐模板库
+  // templates.js 中的每一项在生成时都用当前 MHWCore 校验；这里再次运行时校验，非法模板不展示。
+  const TPL = window.HRFT_TEMPLATES || { charms: [], weapons: [], packages: [] };
+  const tplMaps = { charm: new Map((TPL.charms || []).map(x => [x.id, x])), weapon: new Map((TPL.weapons || []).map(x => [x.id, x])) };
+  const templateRefs = [];
+  const FOCUS_ZH = { N: '不指定', A: '攻击激化', F: '会心激化', E: '属性激化' };
+  const BASE_ZH = { 1: '攻击基底', 2: '会心基底', 3: '属性基底' };
+  const ICON = {
+    package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="m4 8.5 8 4.5 8-4.5M12 13v7"/></svg>',
+    charm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 7 5-2.3 9h-9.4L5 8z"/><path d="m5 8 7 3 7-3M12 11v6"/></svg>',
+    weapon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19.5 4.5 9 15l-2 4 4-2L21.5 6.5z"/><path d="m14 7 3 3M5.5 15.5l3 3M4 20l2.5-2.5" stroke-linecap="round"/></svg>'
+  };
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.3 3.1 3.1 6.5-6.8"/></svg>';
+
+  function materializeCharm(t) {
+    if (!t || !Array.isArray(t.picks)) return null;
+    const r = C.charmMake(Number(t.rarity), t.picks.map(p => ({ u: Number(p.u), lv: Number(p.lv) })), String(t.slot));
+    return r.ok ? r.item : null;
+  }
+  function materializeWeapon(t) {
+    if (!t || !C.TYPES[t.wt] || !Array.isArray(t.bases) || !Array.isArray(t.affixes)) return null;
+    const r = C.weaponMake(t.wt, Number(t.pair), t.bases.map(Number), t.affixes.map(Number), t.elem, t.focus);
+    return r.ok ? r.item : null;
+  }
+  function materializeTemplate(t) {
+    if (t.kind === 'charm') { const it = materializeCharm(t); return it ? [it] : []; }
+    if (t.kind === 'weapon') { const it = materializeWeapon(t); return it ? [it] : []; }
+    if (t.kind === 'package') {
+      const w = materializeWeapon(tplMaps.weapon.get(t.weaponId) || {}), c = materializeCharm(tplMaps.charm.get(t.charmId) || {});
+      return w && c ? [w, c] : [];
+    }
+    return [];
+  }
+  const tplAvailable = { package: (TPL.packages || []).filter(t => materializeTemplate(t).length === 2), charm: (TPL.charms || []).filter(t => materializeTemplate(t).length === 1), weapon: (TPL.weapons || []).filter(t => materializeTemplate(t).length === 1) };
+  let tplKind = 'package';
+  let tplQuery = '';
+  const tplSkillText = t => t.picks.map(p => C.SKILLS[String(p.u)].zh + ' ' + p.lv).join(' · ');
+  function focusZh(t) { return FOCUS_ZH[t.focus] || t.focus; }
+  function pairText(t) { const row = C.WEAPON.pairs.find(p => Number(p[0]) === Number(t.pair)); return row ? row[1] + ' ＋ ' + row[2] : String(t.pair); }
+  function templateHaystack(t) {
+    if (t.kind === 'charm') return [t.title, t.group, t.desc, t.kind, '毕业护石', tplSkillText(t)].join(' ');
+    if (t.kind === 'weapon') return [t.title, t.subtitle, t.group, t.desc, t.kind, '成品武器', C.TYPES[t.wt].zh, C.ELEMENTS[t.elem].zh, focusZh(t), pairText(t), t.affixes.map(id => C.BONUSES[id]).join(' ')].join(' ');
+    const w = tplMaps.weapon.get(t.weaponId), c = tplMaps.charm.get(t.charmId);
+    return [t.title, t.desc, t.kind, '成品套餐 套装', w ? [w.title, w.subtitle, w.group, C.TYPES[w.wt].zh, C.ELEMENTS[w.elem].zh, focusZh(w)].join(' ') : '', c ? [c.title, c.group, tplSkillText(c)].join(' ') : ''].join(' ');
+  }
+  function addTemplate(t, btn) {
+    const list = materializeTemplate(t); if (!list.length) { toast('模板校验失败，请刷新页面重试'); return; }
+    let added = 0;
+    list.forEach(it => { if (!items.some(x => x.code === it.code)) { items.push(it); added++; } });
+    if (!added) { toast(t.kind === 'package' ? '这套套餐已经在委托清单里了' : '这个成品已经在委托清单里了'); return; }
+    invalidatePickup(); renderList();
+    if (t.kind === 'package') toast('整套已加入委托清单（武器＋护石共 2 件）');
+    else if (t.kind === 'charm') toast('毕业护石已加入委托清单');
+    else toast('成品武器已加入委托清单');
+  }
+  function iconBox(cls, tint, kind) { const b = el('span', cls + ' tint-' + tint); b.innerHTML = ICON[kind]; return b; }
+  function specRow(label, value) { const row = el('div', 'tpl-spec'); row.append(el('span', '', label), el('b', '', value)); return row; }
+  function renderTemplateCard(t) {
+    const card = el('article', 'tpl-card'); card.dataset.tpl = t.id;
+    const top = el('div', 'tpl-top'); top.appendChild(iconBox('tpl-icon', t.tint, t.kind));
+    const heading = el('div', 'tpl-heading');
+    let kicker = '', displayTitle = t.title, btnText = '加入清单', metaText = '当前规则校验通过';
+    if (t.kind === 'charm') kicker = '毕业护石 · ' + t.group;
+    else if (t.kind === 'weapon') kicker = '成品武器 · ' + t.group;
+    else { kicker = '成品套餐 · 武器＋护石'; btnText = '加入整套'; metaText = '含 2 件 · 可整套加入'; }
+    heading.append(el('span', 'tpl-kicker', kicker), el('h3', 'tpl-title', displayTitle)); top.appendChild(heading); card.appendChild(top);
+    card.appendChild(el('p', 'tpl-desc', t.desc));
+    if (t.kind === 'charm') {
+      const chips = el('div', 'tpl-skills');
+      t.picks.forEach(p => { const chip = el('span', 'skill-chip'); const b = el('b'); b.textContent = 'Lv' + p.lv; chip.append(document.createTextNode(C.SKILLS[String(p.u)].zh), b); chips.appendChild(chip); });
+      card.appendChild(chips);
+    } else if (t.kind === 'weapon') {
+      const specs = el('div', 'tpl-specs');
+      specs.append(specRow('种类 · 属性 · 激化', C.TYPES[t.wt].zh + ' · ' + C.ELEMENTS[t.elem].zh + ' · ' + focusZh(t)), specRow('技能对', pairText(t)), specRow('生产基底', t.bases.map(b => BASE_ZH[b]).join(' ／ ')), specRow('复原强化词条', t.affixes.map(id => C.BONUSES[id]).join(' ／ ')));
+      card.appendChild(specs);
+    } else {
+      const w = tplMaps.weapon.get(t.weaponId), c = tplMaps.charm.get(t.charmId);
+      const box = el('div', 'pkg-items');
+      const wi = el('div', 'pkg-item'); wi.appendChild(iconBox('pkg-mini', 'blue', 'weapon')); const wc = el('div', 'pkg-copy'); wc.append(el('small', '', '巨戟龙武器 · ' + w.subtitle), el('strong', '', w.title)); wi.appendChild(wc); wi.title = w.title + '：' + w.subtitle;
+      const ci = el('div', 'pkg-item'); ci.appendChild(iconBox('pkg-mini', 'orange', 'charm')); const cc = el('div', 'pkg-copy'); cc.append(el('small', '', '毕业护石 · ' + tplSkillText(c)), el('strong', '', c.title)); ci.appendChild(cc); ci.title = c.title + '：' + tplSkillText(c);
+      box.append(wi, ci); card.appendChild(box);
+    }
+    const foot = el('div', 'tpl-foot'); const meta = el('span', 'tpl-meta'); meta.innerHTML = CHECK_SVG; meta.appendChild(document.createTextNode(metaText));
+    const btn = el('button', 'btn primary tpl-add', btnText); btn.type = 'button'; btn.addEventListener('click', () => addTemplate(t, btn));
+    foot.append(meta, btn); card.appendChild(foot);
+    templateRefs.push({ t, card, btn, btnText });
+    return card;
+  }
+  function syncTemplateStates() {
+    templateRefs.forEach(ref => {
+      const list = materializeTemplate(ref.t); const all = list.length > 0 && list.every(it => items.some(x => x.code === it.code));
+      ref.card.classList.toggle('is-added', all); ref.btn.classList.toggle('is-done', all); ref.btn.textContent = all ? '✓ 已在清单' : ref.btnText;
+    });
+  }
+  function renderTemplates() {
+    const grid = $('#templateGrid'); if (!grid) return; grid.innerHTML = ''; templateRefs.length = 0;
+    const allCount = tplAvailable.package.length + tplAvailable.charm.length + tplAvailable.weapon.length;
+    const counts = { package: tplAvailable.package.length, charm: tplAvailable.charm.length, weapon: tplAvailable.weapon.length, all: allCount };
+    $$('#tplFilters .seg-btn').forEach(btn => { btn.classList.toggle('active', btn.dataset.kind === tplKind); const c = btn.querySelector('[data-count]'); if (c) c.textContent = counts[btn.dataset.kind] || 0; });
+    let list = tplKind === 'all' ? [...tplAvailable.package, ...tplAvailable.charm, ...tplAvailable.weapon] : tplAvailable[tplKind].slice();
+    const term = tplQuery.trim().toLocaleLowerCase();
+    if (term) list = list.filter(t => templateHaystack(t).toLocaleLowerCase().includes(term));
+    const kindName = { package: '成品套餐', charm: '毕业护石', weapon: '成品武器', all: '全部模板' }[tplKind];
+    $('#templateInfo').innerHTML = '';
+    const infoL = el('span'); infoL.append(document.createTextNode('当前：'), el('b', '', kindName), document.createTextNode(term ? ' · 搜索“' + tplQuery.trim() + '”' : ' · 共 ' + list.length + ' 项'));
+    const infoR = el('span', '', term ? '匹配 ' + list.length + ' 项' : '所有模板已通过当前规则校验');
+    $('#templateInfo').append(infoL, infoR);
+    if (!list.length) { const empty = el('div', 'template-empty'); empty.append(el('b', '', '没有找到匹配的成品模板'), el('span', '', '换个关键词，或切换到「全部」看看其他套餐。')); grid.appendChild(empty); syncTemplateStates(); return; }
+    list.forEach(t => grid.appendChild(renderTemplateCard(t)));
+    syncTemplateStates();
+  }
+  $$('#tplFilters .seg-btn').forEach(btn => btn.addEventListener('click', () => { tplKind = btn.dataset.kind; renderTemplates(); }));
+  const tplSearch = $('#templateSearch');
+  tplSearch.addEventListener('input', () => { tplQuery = tplSearch.value; renderTemplates(); });
+  $('#templateSearchClear').addEventListener('click', () => { tplSearch.value = ''; tplQuery = ''; renderTemplates(); tplSearch.focus(); });
+
+  // ============================================================ 委托清单与取件码
+  // 现有 HRFT 后端 /api/save：保留旧工具认识的 charms/gogma 字段，并附带新版工具字段。
   function charmPayload(it) {
     const skills = it.picks.filter(p => Number(p.u) !== 0).map(p => [Number(p.lv), Number(C.SKILLS[String(p.u)].id)]);
     return { v: 2, kind: 'charm', rare: it.rarity, slot: it.slot, skills, picks: it.picks.map(p => ({ u: Number(p.u), f: Number(p.f), lv: Number(p.lv), zh: p.zh })), summary: it.summary };
@@ -499,39 +1983,36 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
     const info = C.TYPES[it.wt], ids = C.WEAPON.gogma_ids[it.wt];
     const focusKey = { N: 'attack', A: 'attack', F: 'affinity', E: 'attribute' }[it.focus];
     const gameType = Number(info.game_type), wid = Number(ids[focusKey]), perf = Number(C.ELEMENTS[it.elem].gogma_hash);
-    // 旧客服工具 packGrind 把数组第一项放最高位，所以兼容字段 grind 反序；
-    // 新实时工具读取明确字段 affixes（第一至第五条的低位到高位顺序）。
+    // 旧工具 packGrind 高位在前，故兼容字段 grind 反序；新工具读取明确字段 affixes（低位到高位）。
     const bow = gameType === 12 ? [3, 11, -1, -1] : (gameType === 13 ? [3, 4, -1, -1] : [-1, -1, -1, -1]);
     return { v: 2, kind: 'weapon', t: gameType, id: wid, element: perf, skill: Number(it.pair), b: it.bases, grind: it.affixes.slice().reverse(),
       wt: it.wt, wid, perf, focus: it.focus, effect_focus: focusKey, elem: it.elem, pair: Number(it.pair), bases: it.bases, affixes: it.affixes, bow, summary: it.summary };
   }
   let pickupCode = '';
   function invalidatePickup() {
-    pickupCode = '';
-    const box = $('#pickupBox'); if (box) box.hidden = true;
-    const err = $('#pickupError'); if (err) err.hidden = true;
+    pickupCode = ''; const box = $('#pickupBox'); if (box) box.hidden = true; const err = $('#pickupError'); if (err) err.hidden = true;
   }
-  function flashButton(btn, text) { const old = btn.dataset.label || btn.textContent; btn.dataset.label = old; btn.textContent = text; clearTimeout(btn._timer); btn._timer = setTimeout(() => { btn.textContent = old; }, 1200); }
-  function addItem(it) {
-    if (items.some(x => x.code === it.code)) { toast('这一件已经在清单里了，没有重复加入'); return false; }
-    items.push(it); invalidatePickup(); renderList(); toast('已加入定制清单'); return true;
+  function addItem(it, quiet) {
+    if (items.some(x => x.code === it.code)) { if (!quiet) toast('这一件已经在清单里了，没有重复加入'); return false; }
+    items.push(it); invalidatePickup(); renderList(); if (!quiet) toast('已加入委托清单'); return true;
   }
   function renderList() {
     const root = $('#listItems'); root.innerHTML = ''; $('#listCount').textContent = items.length;
-    if (!items.length) { root.appendChild(el('div', 'empty-list', '清单还是空的。在上方选好护石或巨戟龙武器，点击「加入定制清单」，可以一次选择多件并统一生成取件码。')); }
+    if (!items.length) root.appendChild(el('div', 'empty-list', '委托清单还是空的。可以在「成品套餐」里挑一套，也可以到护石或巨戟龙武器页自由定制，最后统一生成一个取件码。'));
     items.forEach((it, i) => {
-      const row = el('div', 'list-row'); row.appendChild(el('span', 'num', String(i + 1)));
+      const row = el('div', 'list-row'); row.appendChild(el('span', 'num', String(i + 1).padStart(2, '0')));
       const txt = el('div', 'txt'); txt.appendChild(document.createTextNode(it.summary)); row.appendChild(txt);
       const del = el('button', 'remove', '×'); del.type = 'button'; del.title = '移除这一件'; del.setAttribute('aria-label', '移除第' + (i + 1) + '件'); del.addEventListener('click', () => { items.splice(i, 1); invalidatePickup(); renderList(); }); row.appendChild(del); root.appendChild(row);
     });
+    syncTemplateStates();
   }
-  $('#clearList').addEventListener('click', () => { if (!items.length) { toast('清单已经是空的'); return; } items.length = 0; invalidatePickup(); renderList(); toast('清单已清空'); });
+  $('#clearList').addEventListener('click', () => { if (!items.length) { toast('委托清单已经是空的'); return; } items.length = 0; invalidatePickup(); renderList(); toast('委托清单已清空'); });
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise((resolve, reject) => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) resolve(); else reject(Error('复制失败')); } catch (e) { reject(e); } document.body.removeChild(ta); });
   }
   $('#genPickup').addEventListener('click', async () => {
-    if (!items.length) { toast('清单是空的，请先加入护石或武器'); return; }
+    if (!items.length) { toast('委托清单是空的，请先加入护石或武器'); return; }
     const btn = $('#genPickup'), errBox = $('#pickupError'), box = $('#pickupBox');
     btn.disabled = true; const oldText = btn.textContent; btn.textContent = '生成中…'; errBox.hidden = true; box.hidden = true;
     const charms = items.filter(x => x.kind === 'charm').map(charmPayload);
@@ -545,7 +2026,7 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
       if (!/^[0-9A-Z]{10}$/.test(String(d.code || ''))) throw Error('云端返回的取件码格式异常，请重试');
       pickupCode = String(d.code); $('#pickupCode').textContent = pickupCode;
       $('#pickupHint').textContent = '已为 ' + items.length + ' 件生成取件码。把它发给客服即可；每次生成都会不同。';
-      box.hidden = false; box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      box.hidden = false; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } catch (e) {
       clearTimeout(timer); pickupCode = '';
       const why = e && e.name === 'AbortError' ? '网络超时' : ((e && e.message) || '网络异常');
@@ -559,15 +2040,18 @@ window.MHW_DATA = {"version":1,"skills":{"3698203200":{"id":36,"zh":"炮术","f"
     catch (e) { toast('复制失败，请手动长按或选中上面的取件码'); }
   });
 
-  // ------------------------------------------------------------ 页签
+  // ============================================================ 页签
   function activateTab(name) {
     $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
     $$('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+    closeAllWidgets(null);
   }
   $$('.tab').forEach(tab => tab.addEventListener('click', () => activateTab(tab.dataset.tab)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllWidgets(null); });
 
-  renderList(); refreshCharm(); refreshWeapon();
-  activateTab(location.hash === '#weapon' ? 'weapon' : 'charm');
+  refreshCharm(); refreshWeapon(); renderTemplates(); renderList();
+  const hashTab = location.hash.replace('#', '');
+  activateTab(['templates', 'charm', 'weapon'].includes(hashTab) ? hashTab : 'templates');
 })();
 
 </script>
