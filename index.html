@@ -140,7 +140,8 @@ select{appearance:none;width:100%;min-height:44px;border:1px solid transparent;b
 .search-input::placeholder{color:var(--tertiary)}
 .search-clear{width:20px;height:20px;flex:none;border:0;background:rgba(118,118,128,.28);color:#fff;border-radius:50%;font-size:13px;line-height:19px;padding:0;display:none;font-weight:500}
 .search-input:not(:placeholder-shown)+.search-clear{display:block}
-.search-list{max-height:260px;overflow:auto;padding:0 6px 6px;scrollbar-width:thin;scrollbar-color:#C7C7CC transparent;overscroll-behavior:contain}
+.search-list{max-height:260px;overflow-y:auto;overflow-x:hidden;padding:0 6px 6px;scrollbar-width:thin;scrollbar-color:#C7C7CC transparent;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.search-option{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .search-list::-webkit-scrollbar{width:6px}.search-list::-webkit-scrollbar-thumb{background:#C7C7CC;border-radius:6px}
 .search-option{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;padding:9px 11px;font-size:14px;color:#2C2C30;cursor:pointer;line-height:1.45}
 .search-option:hover,.search-option.is-active{background:#EBF4FF;color:#0062CE}
@@ -255,6 +256,12 @@ footer i{font-style:normal;margin:0 5px;color:#C2C2C7}
 .foot-brand{color:var(--sage);font-weight:700;letter-spacing:.08em;margin-right:3px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:rgba(29,29,31,.9);color:#fff;backdrop-filter:blur(16px);padding:10px 19px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:200;white-space:nowrap;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 页面没有 AI 功能；隐藏托管平台或宿主注入的悬浮徽章／AI 助手节点（浏览器自身原生 UI 不在网页 DOM 内）。 */
+netlify-ai,netlify-ai-badge,netlify-badge,#netlify-badge,.netlify-badge,iframe[src*="netlify"],
+[id^="netlify-ai"],[class^="netlify-ai"],[id*="ai-assistant"],[class*="ai-assistant"],[id*="ai_assistant"],[class*="ai_assistant"],
+[id*="ai-chat"],[class*="ai-chat"],[id*="ai_chat"],[class*="ai_chat"],[id*="ai-widget"],[class*="ai-widget"],[id*="aiwidget"],[class*="aiwidget"],
+[aria-label="AI"],[aria-label="AI助手"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 
 @media(max-width:1040px){
   .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -9475,6 +9482,13 @@ window.HRFT_TEMPLATES = {
   const items = [];
   let currentCharm = null, currentWeapon = null;
 
+  // 页面本身没有任何 AI 入口。这里只清理宿主/平台额外注入到页面里的悬浮徽章或助手节点；
+  // 仅匹配明确的第三方组件名，不碰本页面任何元素。
+  const INJECTED_WIDGETS = 'netlify-ai, netlify-ai-badge, netlify-badge, #netlify-badge, .netlify-badge, iframe[src*="netlify"], [id^="netlify-ai"], [class^="netlify-ai"], [id*="ai-assistant"], [class*="ai-assistant"], [id*="ai_assistant"], [class*="ai_assistant"], [id*="ai-chat"], [class*="ai-chat"], [id*="ai_chat"], [class*="ai_chat"], [id*="ai-widget"], [class*="ai-widget"], [id*="aiwidget"], [class*="aiwidget"], [aria-label="AI"], [aria-label="AI助手"]';
+  function stripInjectedWidgets() { try { document.querySelectorAll(INJECTED_WIDGETS).forEach(node => node.remove()); } catch (e) {} }
+  stripInjectedWidgets();
+  try { const cleanObserver = new MutationObserver(stripInjectedWidgets); cleanObserver.observe(document.documentElement, { childList: true, subtree: true }); setTimeout(stripInjectedWidgets, 1200); setTimeout(stripInjectedWidgets, 3000); } catch (e) {}
+
   // ============================================================ 关键词搜索选择器
   const widgets = new WeakMap();
   const allWidgets = [];
@@ -9524,10 +9538,26 @@ window.HRFT_TEMPLATES = {
         else if (e.key === 'Tab') this.close(false);
       });
       this.list.addEventListener('mousemove', e => { const row = e.target.closest('.search-option'); if (!row) return; const i = Number(row.dataset.index); if (i !== this.idx) { this.idx = i; this.paintActive(); } });
-      // 鼠标／触屏在 pointerdown 就确认选项，只触发一次；避免部分设备第一次点选只高亮、还要再点一次。
-      this._pointerPicked = 0;
-      this.list.addEventListener('pointerdown', e => { const row = e.target.closest('.search-option'); if (!row) return; e.preventDefault(); this._pointerPicked = Date.now(); this.choose(this.filtered[Number(row.dataset.index)].value); });
-      this.list.addEventListener('click', e => { if (Date.now() - this._pointerPicked < 450) return; const row = e.target.closest('.search-option'); if (row) this.choose(this.filtered[Number(row.dataset.index)].value); });
+      // 鼠标／触屏统一用「按下→抬起」手势：轻点才选中；手指滑动超过 8px 判定为滚动，绝不误选。
+      // pointerdown 不 preventDefault，并配合列表 touch-action:pan-y，让手机能自然滑动列表。
+      this._pointerPicked = 0; this._gesture = null;
+      this.list.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const row = e.target.closest('.search-option'); if (!row) return;
+        this._gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, value: this.filtered[Number(row.dataset.index)].value, row, moved: false };
+      });
+      this.list.addEventListener('pointermove', e => {
+        const g = this._gesture; if (!g || e.pointerId !== g.id) return;
+        if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 8) g.moved = true;
+      });
+      this.list.addEventListener('pointerup', e => {
+        const g = this._gesture; if (!g || e.pointerId !== g.id) return; this._gesture = null;
+        const row = e.target.closest && e.target.closest('.search-option');
+        if (g.moved || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 8 || !row || row !== g.row) return;
+        this._pointerPicked = Date.now(); this.choose(g.value);
+      });
+      this.list.addEventListener('pointercancel', e => { if (this._gesture && e.pointerId === this._gesture.id) this._gesture = null; });
+      this.list.addEventListener('click', e => { if (Date.now() - this._pointerPicked < 600) return; const row = e.target.closest('.search-option'); if (row) this.choose(this.filtered[Number(row.dataset.index)].value); });
 
       widgets.set(sel, this); allWidgets.push(this); this.sync();
     }
